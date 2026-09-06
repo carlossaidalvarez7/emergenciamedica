@@ -1,6 +1,10 @@
 # emergenciamedica
 
+// ALUMNOS 
 
+// Nobelega, Augusto Cesar Joaquin
+// Gonzales, Barcat Alejo Mikael
+// Alvarez, Carlos Said 
 
 ## Getting started
 
