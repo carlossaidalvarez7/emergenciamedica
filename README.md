@@ -3,8 +3,8 @@
 ALUMNOS 
 
 Nobelega, Augusto Cesar Joaquin
-\nGonzales, Barcat Alejo Mikael
-\nAlvarez, Carlos Said 
+ - Gonzales, Barcat Alejo Mikael
+ - Alvarez, Carlos Said 
 
 
 ## Getting started
