@@ -2,7 +2,7 @@
 
 ALUMNOS 
 
-Nobelega, Augusto Cesar Joaquin
+ - Nobelega, Augusto Cesar Joaquin
  - Gonzales, Barcat Alejo Mikael
  - Alvarez, Carlos Said 
 
