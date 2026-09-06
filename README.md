@@ -1,12 +1,12 @@
 # emergenciamedica
-/*
- ALUMNOS 
+
+ALUMNOS 
 
 Nobelega, Augusto Cesar Joaquin
-Gonzales, Barcat Alejo Mikael
-Alvarez, Carlos Said 
+\nGonzales, Barcat Alejo Mikael
+\nAlvarez, Carlos Said 
 
-*/
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
