@@ -14,4 +14,10 @@ public class Pago{
 
     }
     
+    public LocalDateTime getFechaPago(){return this.fechaPago;}
+    public Double getMonto(){return this.monto;}
+
+    public void setFechaPago(LocalDateTime fechaPago){this.fechaPago = fechaPago;}
+    public void setMonto(Double monto){this.monto = monto;}
+
 }

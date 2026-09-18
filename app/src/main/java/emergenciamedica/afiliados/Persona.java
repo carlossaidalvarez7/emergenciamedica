@@ -13,5 +13,13 @@ public class Persona {
         this.dni = dni;
 
     }
-    
+
+    public String getApellido(){return this.apellido;}
+    public String getNombre(){return this.nombre;}
+    public String getDni(){return this.dni;}
+
+    public void setApellido(String apellido){this.apellido = apellido;}
+    public void setNombre(String nombre){this.nombre = nombre;}
+    public void setDni(String dni){this.dni = dni;}
+
 }

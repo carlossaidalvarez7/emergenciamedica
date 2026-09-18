@@ -25,4 +25,17 @@ public class AfiliadoTitular extends Persona{
         
     }
 
+    public String getNumeroAfiliado(){return this.numeroAfiliado;}
+    public Double getTarifaBase(){return this.tarifaBase;}
+    public Double gettarifaFamiliar(){return this.tarifaFamiliar;}
+    public List<IntegranteFamiliar> getGrupoFamiliar(){return this.grupoFamiliar;}
+    public List<Factura> getHistorialFacturas(){return this.historialFacturas;}
+
+    public void setNumeroAfiliado(String numeroAfiliado){this.numeroAfiliado = numeroAfiliado;}
+    public void setTarifaBase(Double tarifaBase){this.tarifaBase = tarifaBase;}
+    public void setTarifaFamiliar(Double tarifaFamiliar){this.tarifaFamiliar = tarifaFamiliar;}
+
+    public void agregarFamiliar(IntegranteFamiliar familiar){this.grupoFamiliar.add(familiar);}
+    public void agregarFactura(Factura nuevaFactura){this.historialFacturas.add(nuevaFactura);}
+
 }
