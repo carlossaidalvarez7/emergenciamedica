@@ -1,5 +1,7 @@
 package emergenciamedica.facturacion;
 
-public class EstadoFactura {
+public enum  EstadoFactura{
     
+    PENDIENTE , PAGADA
+
 }
