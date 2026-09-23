@@ -1,4 +1,4 @@
-package emergenciamedica.Recursos;
+package emergenciamedica.modeloDeRecursos;
 
 public class Chofer extends  Empleado{
     private String categoriaLicencia;

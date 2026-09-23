@@ -1,4 +1,4 @@
-package emergenciamedica.Recursos;
+package emergenciamedica.modeloDeRecursos;
 
 public class Administrativo extends Empleado {
     
