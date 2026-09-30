@@ -11,7 +11,16 @@ public class IntegranteFamiliar extends Persona{
 
     }
 
-    public String getParentesco(){return this.parentesco;}
+    public String getParentesco(){
 
-    public void setParentesco(String parentesco){this.parentesco = parentesco;}
+        return this.parentesco;
+
+    }
+
+    public void setParentesco(String parentesco){
+        
+        this.parentesco = parentesco;
+    
+    }
+    
 }
