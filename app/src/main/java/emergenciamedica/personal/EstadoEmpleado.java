@@ -1,4 +1,4 @@
-package emergenciamedica.modeloDeRecursos;
+package emergenciamedica.personal;
 
 public enum EstadoEmpleado {
 

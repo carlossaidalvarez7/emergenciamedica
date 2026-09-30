@@ -1,4 +1,4 @@
-package emergenciamedica.modeloDeRecursos;
+package emergenciamedica.recursos;
 
 public enum EstadoVehiculo {
     DISPONIBLE,

@@ -1,4 +1,4 @@
-package emergenciamedica.modeloDeRecursos;
+package emergenciamedica.personal;
 
 public class Medico extends  Empleado{
     private String matricula;

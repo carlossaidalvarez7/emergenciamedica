@@ -1,6 +1,5 @@
-package emergenciamedica.modeloDeAsistencia;
+package emergenciamedica.asistencias;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Historial {

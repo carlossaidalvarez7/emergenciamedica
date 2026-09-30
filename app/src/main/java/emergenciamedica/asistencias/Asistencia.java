@@ -1,4 +1,4 @@
-package emergenciamedica.modeloDeAsistencia;
+package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
 
