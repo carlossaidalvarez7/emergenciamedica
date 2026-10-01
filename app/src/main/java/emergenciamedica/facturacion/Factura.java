@@ -16,36 +16,13 @@ public class Factura{
 
     }
 
-    public YearMonth getPeriodoMensual(){
-        
-        return this.periodoMensual;
-    
-    }
-    public Double getImporteTotal(){
-        
-        return this.importeTotal;
-    
-    }
-    public EstadoFactura getEstado(){
-        
-        return this.estado;
-    
-    }
+    /*
+    public YearMonth getPeriodoMensual(){return this.periodoMensual;}
+    public Double getImporteTotal(){return this.importeTotal;}
+    public EstadoFactura getEstado(){return this.estado;}
 
-    public void setPeriodoMensual(YearMonth periodoMensual){
-        
-        this.periodoMensual = periodoMensual;
-    
-    }
-    public void setImporteTotal(Double importeTotal){
-        
-        this.importeTotal = importeTotal;
-    
-    }
-    public void setEstado(EstadoFactura estado){
-        
-        this.estado = estado;
-    
-    }
-    
+    public void setPeriodoMensual(YearMonth periodoMensual){this.periodoMensual = periodoMensual;}
+    public void setImporteTotal(Double importeTotal){this.importeTotal = importeTotal;}
+    public void setEstado(EstadoFactura estado){this.estado = estado;}
+    */
 }

@@ -18,6 +18,7 @@ public class Solicitud {
         this.ubicacion = ubicacion;
         this.prioridad = prioridad;
         this.estado = estado;
+        this.asistencia = null;
     }
 
 
