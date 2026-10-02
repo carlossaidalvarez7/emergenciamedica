@@ -9,33 +9,104 @@ import emergenciamedica.personal.Enfermero;
 import emergenciamedica.personal.Medico;
 import emergenciamedica.recursos.Vehiculo;
 
-public class Asistencia {
+public class Asistencia{
 
     private LocalDateTime fechaHoraInicio;
     private LocalDateTime fechaHoraFin;
     private String observaciones;
-
-    private List<Historial> historial; // atributo para trabajarlo con la composicion
-    
-    private List<Enfermero> enfermero; //atributo para la relacion de asociacion 
-    
+    private List<RegistroAsistencia> registros; // atributo para trabajarlo con la composicion
+    private List<Enfermero> enfermeros; //atributo para la relacion de asociacion 
     private Vehiculo vehiculo; // atribuyp para ña relacion de asociacion con vehiculo 
-    
     private Chofer chofer; // atribuot para la relacion de asociacion con chofer
-    
     private Medico medico;
 
-    public Asistencia(LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin,String observaciones,
-         Vehiculo vehiculo, Chofer chofer, Medico medico) 
-        {
+    public Asistencia(LocalDateTime fechaHoraInicio , LocalDateTime fechaHoraFin ,String observaciones,
+        Vehiculo vehiculo , Chofer chofer , Medico medico){
+
         this.fechaHoraInicio = fechaHoraInicio;
         this.fechaHoraFin = fechaHoraFin;
         this.observaciones = observaciones;
-        this.historial = new ArrayList<>();
-        this.historial.add(new Historial(fechaHoraFin, observaciones, observaciones)); //composicion entre asistencian e historial
-        this.enfermero = new ArrayList<>();
+        this.registros = new ArrayList<>();
+        this.registros.add(new RegistroAsistencia(fechaHoraFin, observaciones, observaciones)); //composicion entre asistencian e historial
+        this.enfermeros = new ArrayList<>();
         this.vehiculo  = vehiculo;
         this.chofer = chofer;
         this.medico = medico;
+    
     }
+
+    /*GETTERS*/
+    public LocalDateTime getFechaHoraInicio(){ 
+        
+        return fechaHoraInicio; 
+    
+    }
+    public LocalDateTime getFechaHoraFin(){ 
+        
+        return fechaHoraFin; 
+    
+    }
+    public String getObservaciones(){ 
+        
+        return observaciones; 
+    
+    }
+    public Vehiculo getVehiculo(){ 
+        
+        return vehiculo;
+    
+    }
+    public Chofer getChofer(){ 
+        
+        return chofer; 
+    
+    }
+    public Medico getMedico(){ 
+        
+        return medico; 
+    
+    }
+    public List<RegistroAsistencia> getRegistros(){ 
+        
+        return this.registros; 
+    
+    }
+    public List<Enfermero> getEnfermeros(){ 
+        
+        return this.enfermeros; 
+    
+    }
+
+    /*SETTERS*/
+    public void setFechaHoraInicio(LocalDateTime fechaHoraInicio){
+        
+        this.fechaHoraInicio = fechaHoraInicio; 
+    
+    }
+    public void setFechaHoraFin(LocalDateTime fechaHoraFin){ 
+        
+        this.fechaHoraFin = fechaHoraFin; 
+    
+    }
+    public void setObservaciones(String observaciones){ 
+        
+        this.observaciones = observaciones; 
+    
+    }
+    public void setVehiculo(Vehiculo vehiculo){ 
+        
+        this.vehiculo = vehiculo; 
+    
+    }
+    public void setChofer(Chofer chofer){ 
+        
+        this.chofer = chofer; 
+    
+    }
+    public void setMedico(Medico medico){ 
+        
+        this.medico = medico; 
+    
+    }
+
 }

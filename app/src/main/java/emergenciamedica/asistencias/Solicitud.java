@@ -2,7 +2,9 @@ package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
 
-public class Solicitud {
+import emergenciamedica.afiliados.AfiliadoTitular;
+
+public class Solicitud{
 
     private LocalDateTime fechaHora;
     private String motivo;
@@ -10,16 +12,93 @@ public class Solicitud {
     private String prioridad;
     private EstadoSolicitud estado;
     private Asistencia asistencia;
+    private AfiliadoTitular afiliado;
 
+    public Solicitud(LocalDateTime fechaHora , String motivo , String ubicacion , String prioridad ,
+        EstadoSolicitud estado , AfiliadoTitular afiliado){
 
-    public Solicitud(LocalDateTime fechaHora, String motivo, String ubicacion, String prioridad,EstadoSolicitud estado) {
         this.fechaHora = fechaHora;
         this.motivo = motivo;
         this.ubicacion = ubicacion;
         this.prioridad = prioridad;
         this.estado = estado;
+        this.afiliado = afiliado;
         this.asistencia = null;
+    
     }
 
+    /*GETTERS*/
+    public LocalDateTime getFechaHora(){ 
+        
+        return fechaHora; 
+    
+    }
+    public String getMotivo(){
+        
+        return motivo; 
+    
+    }
+    public String getUbicacion(){ 
+        
+        return ubicacion; 
+    
+    }
+    public String getPrioridad(){ 
+        
+        return prioridad; 
+
+    }
+    public EstadoSolicitud getEstado(){ 
+        
+        return estado; 
+
+    }
+    public Asistencia getAsistencia(){ 
+        
+        return asistencia; 
+    
+    }
+    public AfiliadoTitular getAfiliado(){ 
+        
+        return afiliado; 
+    
+    }
+
+    /*SETTERS*/
+    public void setFechaHora(LocalDateTime fechaHora){ 
+        
+        this.fechaHora = fechaHora; 
+    
+    }
+    public void setMotivo(String motivo){ 
+        
+        this.motivo = motivo; 
+    
+    }
+    public void setUbicacion(String ubicacion){ 
+        
+        this.ubicacion = ubicacion; 
+    
+    }
+    public void setPrioridad(String prioridad){ 
+        
+        this.prioridad = prioridad; 
+    
+    }
+    public void setEstado(EstadoSolicitud estado){ 
+        
+        this.estado = estado; 
+    
+    }
+    public void setAsistencia(Asistencia asistencia){ 
+        
+        this.asistencia = asistencia; 
+    
+    }
+    public void setAfiliado(AfiliadoTitular afiliado){ 
+        
+        this.afiliado = afiliado; 
+    
+    }
 
 }

@@ -1,8 +1,7 @@
 package emergenciamedica.personal;
 
-public enum EstadoEmpleado {
+public enum EstadoEmpleado{
 
-    DISPONIBLE, 
-    EN_ASISTENCIA,
-    DE_LICENCIA
+    DISPONIBLE, EN_ASISTENCIA, DE_LICENCIA
+
 }
