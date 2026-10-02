@@ -2,6 +2,8 @@ package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
 
+import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+
 public class RegistroAsistencia{
 
     private LocalDateTime fechaHora;
@@ -11,6 +13,12 @@ public class RegistroAsistencia{
 
     public RegistroAsistencia(LocalDateTime fechaHora, String accion, String descripcion){
 
+        if(fechaHora == null){
+            throw new DatoObligatorioFaltanteException("El registro de la asistencia requiere una fecha y hora obligatoriamente");
+        }
+        if(descripcion == null || descripcion.isBlank()){
+            throw new DatoObligatorioFaltanteException("El registro debe contener una descripción válida de lo sucedido");
+        }
         this.fechaHora = fechaHora;
         this.accion = accion;
         this.descripcion = descripcion;
@@ -35,7 +43,7 @@ public class RegistroAsistencia{
     }
 
     public String getAccion(){ 
-        return accion;
+      return accion;
     }
 
     public String getDescripcion(){   
@@ -47,7 +55,7 @@ public class RegistroAsistencia{
     }
 
     public void setAccion(String accion){  
-        this.accion = accion;
+       this.accion = accion;
     }
 
     public void setDescripcion(String descripcion){ 

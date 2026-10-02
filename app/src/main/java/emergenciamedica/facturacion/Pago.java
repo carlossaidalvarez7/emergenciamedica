@@ -2,6 +2,8 @@ package emergenciamedica.facturacion;
 
 import java.time.LocalDateTime;
 
+import emergenciamedica.Exceptions.ImporteInvalidoException;
+
 public class Pago{
 
     private LocalDateTime fechaPago;
@@ -9,6 +11,14 @@ public class Pago{
     private Factura factura; // atributo del tipo factura para la relacion de asociacion con Factura
 
     public Pago(LocalDateTime fechaPago , Double monto, Factura factura){
+
+    if (monto == null || factura == null || fechaPago == null) {
+        throw new IllegalArgumentException("Error: Fecha, monto y factura son obligatorios para el pago.");
+    }
+
+    if (monto < 0){
+        throw new ImporteInvalidoException("El monto del pago debe ser mayor a cero");
+    }
 
         this.fechaPago = fechaPago;
         this.monto = monto;

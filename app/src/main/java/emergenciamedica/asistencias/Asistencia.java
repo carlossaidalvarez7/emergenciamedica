@@ -4,9 +4,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import emergenciamedica.Exceptions.FechasInvalidasException;
+import emergenciamedica.Exceptions.RecursosFaltantesException;
 import emergenciamedica.personal.Chofer;
 import emergenciamedica.personal.Enfermero;
 import emergenciamedica.personal.Medico;
+import emergenciamedica.recursos.EstadoVehiculo;
 import emergenciamedica.recursos.Vehiculo;
 
 public class Asistencia{
@@ -22,6 +25,18 @@ public class Asistencia{
 
     public Asistencia(LocalDateTime fechaHoraInicio , LocalDateTime fechaHoraFin ,String observaciones,
         Vehiculo vehiculo , Chofer chofer , Medico medico){
+
+        if(fechaHoraFin.isBefore(fechaHoraInicio)){
+            throw new FechasInvalidasException("Error de lógica: La fecha/hora de fin no puede ser anterior al inicio");
+        }
+
+        if(vehiculo == null || chofer == null || medico  == null){
+            throw new RecursosFaltantesException("Error: Toda asistencia requiere un vehículo, un chofer y un médico asignados obligatoriamente");
+        }
+
+        if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER || vehiculo.getEstado() == EstadoVehiculo.EN_VIAJE){
+            throw new IllegalArgumentException("El vehículo no se puede utilizar para la asistencia porque está en taller o en viaje");
+        }
 
         this.fechaHoraInicio = fechaHoraInicio;
         this.fechaHoraFin = fechaHoraFin;

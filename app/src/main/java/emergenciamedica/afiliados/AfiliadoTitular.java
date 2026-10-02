@@ -3,6 +3,8 @@ package emergenciamedica.afiliados;
 import java.util.ArrayList;
 import java.util.List;
 
+import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.Exceptions.ImporteInvalidoException;
 import emergenciamedica.asistencias.Solicitud;
 import emergenciamedica.facturacion.Factura;
 
@@ -17,8 +19,15 @@ public class AfiliadoTitular extends Persona{
 
     public AfiliadoTitular(String apellido , String nombre , String dni , String numeroAfiliado , Double tarifaBase , 
         Double tarifaFamiliar){
-
         super(apellido , nombre , dni);
+
+        if(numeroAfiliado == null || numeroAfiliado.isBlank()){
+            throw new DatoObligatorioFaltanteException("El número de afiliado es obligatorio");
+        }
+        if (tarifaBase == null || tarifaBase < 0 || tarifaFamiliar == null || tarifaFamiliar < 0) {
+            throw new ImporteInvalidoException("Las tarifas son obligatorias y no pueden ser negativas.");
+        }
+
         this.numeroAfiliado = numeroAfiliado;
         this.tarifaBase = tarifaBase;
         this.tarifaFamiliar = tarifaFamiliar;
@@ -67,19 +76,4 @@ public class AfiliadoTitular extends Persona{
     public void agregarFactura(Factura nuevaFactura){
         this.historialFacturas.add(nuevaFactura);
     }
-
-    /*
-    public void agregarFamiliar(IntegranteFamiliar familiar){
-
-        this.grupoFamiliar.add(familiar);
-    
-    }
-    public void agregarFactura(Factura nuevaFactura){
-
-        this.historialFacturas.add(nuevaFactura);
-
-    }
-    
-    */
-
 }

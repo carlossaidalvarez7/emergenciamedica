@@ -9,7 +9,10 @@ public class Vehiculo{
     private EstadoVehiculo estado;
 
     public Vehiculo(String patente , String marca , String modelo ,int anio , EstadoVehiculo estado ){
-
+        
+        if(patente.isBlank()){
+            throw new IllegalArgumentException("La patente del vehículo es obligatoria");
+        }
         this.patente = patente;
         this.marca = marca;
         this.modelo = modelo;

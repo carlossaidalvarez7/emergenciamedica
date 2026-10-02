@@ -5,6 +5,8 @@ import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 
+import emergenciamedica.Exceptions.ImporteInvalidoException;
+
 public class Factura{
 
     private YearMonth periodoMensual;
@@ -14,10 +16,13 @@ public class Factura{
 
     public Factura(YearMonth periodoMensual , Double importeTotal , EstadoFactura estado){
 
+        if(importeTotal < 0 || importeTotal == null){
+            throw new ImporteInvalidoException("El importe de la factura no puede ser un valor negativo");
+        }
+
         this.periodoMensual = periodoMensual;
         this.importeTotal = importeTotal;
         this.estado = estado;
-
     }
 
     // METODO EQUALS

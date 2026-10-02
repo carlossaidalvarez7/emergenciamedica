@@ -1,14 +1,19 @@
 package emergenciamedica.personal;
 
+import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+
 public class Enfermero extends Empleado{
     private String matricula;
 
 	public Enfermero(String apellido, String nombre, String dni, String legajo, EstadoEmpleado estado,
 		String matricula){
-
 		super(apellido, nombre, dni, legajo, estado);
+
+		if(matricula.isBlank()){
+			throw new DatoObligatorioFaltanteException("Error legal: El médico debe tener un número de matrícula válido y obligatorio");
+		}
+
 		this.matricula = matricula;
-		
 	}
 
 	//METODO EQUALS
