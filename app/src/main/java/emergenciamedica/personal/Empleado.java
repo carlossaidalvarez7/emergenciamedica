@@ -15,25 +15,19 @@ public abstract class Empleado extends Persona{
     }
 
     public String getLegajo(){
-
         return legajo;
-        
     }
+
     public EstadoEmpleado getEstado(){
-
         return estado;
-
     }
 
     public void setLegajo(String legajo){
-
         this.legajo = legajo;
-
     }
-    public void setEstado(EstadoEmpleado estado){
 
+    public void setEstado(EstadoEmpleado estado){
         this.estado = estado;
-        
     }
     
 }

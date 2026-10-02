@@ -13,15 +13,11 @@ public class Chofer extends  Empleado{
     }
 
     public String getCategoriaLicencia(){
-
         return categoriaLicencia;
-
     }
 
     public void setCategoriaLicencia(String categoriaLicencia){
-
         this.categoriaLicencia = categoriaLicencia;
-        
     }
 
 }

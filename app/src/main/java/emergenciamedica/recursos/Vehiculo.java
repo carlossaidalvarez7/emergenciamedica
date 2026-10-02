@@ -5,71 +5,72 @@ public class Vehiculo{
     private String patente;
     private String marca;
     private String modelo;
-    private int año;
+    private int anio;
     private EstadoVehiculo estado;
 
-    public Vehiculo(String patente , String marca , String modelo ,int año , EstadoVehiculo estado ){
+    public Vehiculo(String patente , String marca , String modelo ,int anio , EstadoVehiculo estado ){
 
         this.patente = patente;
         this.marca = marca;
         this.modelo = modelo;
-        this.año = año;
+        this.anio = anio;
         this.estado = estado;
 
     }
 
+    // METODO EQUALS
+    @Override 
+    public boolean equals(Object obj){ 
+        if( this == obj){ // con esto se compara si entan en la misma direccion de memoria
+            return true;
+        }
+        if (obj == null || this.getClass() != obj.getClass()){ //verificamos que el objeto no sea nulo o que no estemos comparando con otra clase
+            return false;
+        }
+        Vehiculo vehiculo  = (Vehiculo) obj; //Casteo
+        return this.getPatente().equals(vehiculo.getPatente());
+    }
+
     /*GETTERS*/
     public String getPatente(){ 
-        
         return patente; 
-    
     }
+
     public String getMarca(){ 
-        
         return marca;
-    
     }
+
     public String getModelo(){ 
-        
         return modelo;
-    
     }
-    public int getAño(){ 
-        
-        return año;
-    
+
+    public int getAño(){
+        return anio;
     }
+
     public EstadoVehiculo getEstado(){ 
-        
         return estado; 
-    
     }
 
     /*SETTERS*/
     public void setPatente(String patente){ 
-        
         this.patente = patente; 
-    
     }
+
     public void setMarca(String marca){ 
-        
         this.marca = marca; 
-    
     }
+
     public void setModelo(String modelo){ 
-        
         this.modelo = modelo; 
-    
     }
+
     public void setaño(int año){ 
-        
-        this.año = año; 
-    
+        this.anio = año; 
     }
+
     public void setEstado(EstadoVehiculo estado){ 
-        
         this.estado = estado; 
-    
     }
 
 }

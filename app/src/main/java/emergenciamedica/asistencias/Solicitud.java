@@ -27,6 +27,24 @@ public class Solicitud{
     
     }
 
+    // METODO EQUALS
+    @Override 
+    public boolean equals(Object obj){
+        if(this == obj){
+            return true;
+        }
+
+        if(obj.getClass() == null || this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Solicitud solicitudEquals = (Solicitud) obj; //este es el objeto con el que tengo comparar
+
+        return this.getAfiliado().equals(solicitudEquals.getAfiliado()) && this.fechaHora.equals(solicitudEquals.fechaHora);
+
+
+    }
+
     /*GETTERS*/
     public LocalDateTime getFechaHora(){ 
         

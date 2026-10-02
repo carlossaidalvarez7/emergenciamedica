@@ -15,25 +15,19 @@ public class Medico extends  Empleado{
 	} 
 
 	public String getMatricula(){
-
         return matricula;
-
     }
+
     public String getEspecialidad(){
-
         return especialidad;
-
     }
 
     public void setMatricula(String matricula){
-
         this.matricula = matricula;
-
     }
+    
     public void setEspecialidad(String especialidad){
-
         this.especialidad = especialidad;
-		
     }
 
 }

@@ -11,16 +11,27 @@ public class IntegranteFamiliar extends Persona{
 
     }
 
-    public String getParentesco(){
+    // METODO EQUALS
+    @Override 
+    public boolean equals(Object obj){
+        if (this == obj){
+            return true;
+            }
+        if(obj == null || this.getClass() != obj.getClass()){
+            return false;
+            }
 
+        IntegranteFamiliar integranteEquals = (IntegranteFamiliar) obj; //casteo
+
+        return this.getParentesco().equals(integranteEquals.getParentesco());
+    }
+
+    public String getParentesco(){
         return this.parentesco;
-        
     }
 
     public void setParentesco(String parentesco){
-
         this.parentesco = parentesco;
-
     }
 
 }

@@ -17,36 +17,41 @@ public class RegistroAsistencia{
     
     }
 
+    //METODO EQUALS
+    @Override 
+    public boolean equals(Object obj){
+        if ( this == obj){
+            return true;
+        }
+        if ( obj == null || this.getClass() != obj.getClass()){
+            return false;
+        }
+        RegistroAsistencia registroEquals = (RegistroAsistencia) obj;
+        return this.getFechaHora().equals(registroEquals.getFechaHora());
+    }
+
     public LocalDateTime getFechaHora(){ 
-    
         return fechaHora; 
-    
     }
+
     public String getAccion(){ 
-        
-        return accion; 
-    
+        return accion;
     }
-    public String getDescripcion(){ 
-        
+
+    public String getDescripcion(){   
         return descripcion; 
-    
     }
 
     public void setFechaHora(LocalDateTime fechaHora){ 
-        
         this.fechaHora = fechaHora; 
-    
     }
-    public void setAccion(String accion){ 
-        
-        this.accion = accion; 
-    
+
+    public void setAccion(String accion){  
+        this.accion = accion;
     }
+
     public void setDescripcion(String descripcion){ 
-        
         this.descripcion = descripcion; 
-    
     }
 
 }

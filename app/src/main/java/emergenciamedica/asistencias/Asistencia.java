@@ -37,76 +37,59 @@ public class Asistencia{
 
     /*GETTERS*/
     public LocalDateTime getFechaHoraInicio(){ 
-        
         return fechaHoraInicio; 
-    
     }
+
     public LocalDateTime getFechaHoraFin(){ 
-        
         return fechaHoraFin; 
-    
     }
+
     public String getObservaciones(){ 
-        
         return observaciones; 
-    
     }
+
     public Vehiculo getVehiculo(){ 
-        
         return vehiculo;
-    
     }
+
     public Chofer getChofer(){ 
-        
         return chofer; 
-    
     }
+
     public Medico getMedico(){ 
-        
         return medico; 
-    
     }
+
     public List<RegistroAsistencia> getRegistros(){ 
-        
         return this.registros; 
-    
     }
-    public List<Enfermero> getEnfermeros(){ 
-        
+    public List<Enfermero> getEnfermeros(){     
         return this.enfermeros; 
-    
     }
 
     /*SETTERS*/
     public void setFechaHoraInicio(LocalDateTime fechaHoraInicio){
-        
         this.fechaHoraInicio = fechaHoraInicio; 
-    
     }
+
     public void setFechaHoraFin(LocalDateTime fechaHoraFin){ 
-        
         this.fechaHoraFin = fechaHoraFin; 
-    
     }
+    
     public void setObservaciones(String observaciones){ 
-        
         this.observaciones = observaciones; 
-    
     }
+
     public void setVehiculo(Vehiculo vehiculo){ 
-        
         this.vehiculo = vehiculo; 
-    
     }
+
     public void setChofer(Chofer chofer){ 
-        
         this.chofer = chofer; 
-    
     }
+
     public void setMedico(Medico medico){ 
-        
         this.medico = medico; 
-    
     }
 
 }

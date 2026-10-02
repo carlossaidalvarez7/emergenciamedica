@@ -17,35 +17,26 @@ public class Pago{
     }
     
     public LocalDateTime getFechaPago(){
-
         return fechaPago;
-
     }
+
     public Double getMonto(){
-
         return monto;
-
     }
-    public Factura getFactura(){ 
-        
-        return factura; 
-    
+
+    public Factura getFactura(){         
+        return factura;    
     }
 
     public void setFechaPago(LocalDateTime fechaPago){
-
         this.fechaPago = fechaPago;
-
     }
+
     public void setMonto(Double monto){
-
         this.monto = monto;
+    }
 
-    }
-    public void setFactura(Factura factura){ 
-        
+    public void setFactura(Factura factura){        
         this.factura = factura; 
-    
     }
-    
 }

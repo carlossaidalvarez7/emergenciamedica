@@ -11,16 +11,26 @@ public class Enfermero extends Empleado{
 		
 	}
 
-	public String getMatricula(){
+	//METODO EQUALS
+	@Override 
+	public boolean equals(Object obj){
+		 if (this == obj){
+            return true;
+        }
+        if (obj == null || this.getClass() != obj.getClass()){
+            return false;
+        }
 
+		Enfermero enferomeroEquals = (Enfermero) obj;
+		return this.getMatricula().equals(enferomeroEquals.getApellido());
+	}
+
+	public String getMatricula(){
         return matricula;
-    
 	}
 
     public void setMatricula(String matricula){
-		
         this.matricula = matricula;
-    
 	}
 
 }
