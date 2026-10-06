@@ -37,5 +37,6 @@ public class IntegranteFamiliar extends Persona{
     public void setParentesco(String parentesco){
         this.parentesco = parentesco;
     }
+    
 
 }

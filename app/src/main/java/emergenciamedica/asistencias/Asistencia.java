@@ -23,7 +23,7 @@ public class Asistencia{
     private Chofer chofer; // atribuot para la relacion de asociacion con chofer
     private Medico medico;
 
-    public Asistencia(LocalDateTime fechaHoraInicio , LocalDateTime fechaHoraFin ,String observaciones,
+    public Asistencia(LocalDateTime fechaHoraInicio , LocalDateTime fechaHoraFin ,String observaciones, String accion, String descripcion, 
         Vehiculo vehiculo , Chofer chofer , Medico medico){
 
         if(fechaHoraFin.isBefore(fechaHoraInicio)){
@@ -41,14 +41,26 @@ public class Asistencia{
         this.fechaHoraInicio = fechaHoraInicio;
         this.fechaHoraFin = fechaHoraFin;
         this.observaciones = observaciones;
+        
         this.registros = new ArrayList<>();
-        this.registros.add(new RegistroAsistencia(fechaHoraFin, observaciones, observaciones)); //composicion entre asistencian e historial
+        this.registros.add(new RegistroAsistencia(fechaHoraFin, accion, descripcion)); //composicion entre asistencian e historial
+        
         this.enfermeros = new ArrayList<>();
         this.vehiculo  = vehiculo;
         this.chofer = chofer;
         this.medico = medico;
     
     }
+
+    public void agregarEnfermero(Enfermero e){
+        this.enfermeros.add(e);
+    }
+
+    public void agregarRegistro(RegistroAsistencia r){
+        this.registros.add(r);
+    }
+
+
 
     /*GETTERS*/
     public LocalDateTime getFechaHoraInicio(){ 
@@ -96,7 +108,9 @@ public class Asistencia{
     }
 
     public void setVehiculo(Vehiculo vehiculo){ 
-        this.vehiculo = vehiculo; 
+    if(vehiculo == null){ throw new RecursosFaltantesException("..."); }
+    if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER){ throw new IllegalArgumentException(""); }
+    this.vehiculo = vehiculo; 
     }
 
     public void setChofer(Chofer chofer){ 

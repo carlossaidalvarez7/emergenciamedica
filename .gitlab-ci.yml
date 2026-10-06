@@ -1,0 +1,33 @@
+image: eclipse-temurin:21-jdk
+
+stages:
+  - compile
+  - test
+  - coverage
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+compile:
+  stage: compile
+  script:
+    - ./gradlew compileJava --no-daemon --console=plain
+
+test:
+  stage: test
+  script:
+    - ./gradlew test --no-daemon --console=plain
+
+coverage:
+  stage: coverage
+  script:
+    - ./gradlew jacocoTestReport jacocoTestCoverageVerification --no-daemon --console=plain
+  artifacts:
+    when: always
+    paths:
+      - app/build/reports/jacoco/test/html/
+      - app/build/reports/jacoco/test/jacocoTestReport.xml
+    reports:
+      coverage_report:
+        coverage_format: jacoco
+        path: app/build/reports/jacoco/test/jacocoTestReport.xml
