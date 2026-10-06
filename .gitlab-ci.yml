@@ -31,3 +31,4 @@ coverage:
       coverage_report:
         coverage_format: jacoco
         path: app/build/reports/jacoco/test/jacocoTestReport.xml
+        
