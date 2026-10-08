@@ -1,5 +1,7 @@
 package emergenciamedica.recursos;
 
+import emergenciamedica.Exceptions.RecursosFaltantesException;
+
 public class Vehiculo{
 
     private String patente;
@@ -19,6 +21,18 @@ public class Vehiculo{
         this.anio = anio;
         this.estado = estado;
 
+    }
+    public void ocupar() {
+    
+        if(this.estado == EstadoVehiculo.EN_VIAJE || this.estado == EstadoVehiculo.EN_TALLER){
+            throw new RecursosFaltantesException("El vehículo no está disponible para la asistencia (en viaje o en taller)");
+        }
+    
+    this.estado = EstadoVehiculo.EN_VIAJE; 
+    }
+    
+    public void liberarVehiculo(){
+        this.setEstado(EstadoVehiculo.DISPONIBLE);
     }
 
     // METODO EQUALS

@@ -1,6 +1,7 @@
 package emergenciamedica.personal;
 
 import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.Exceptions.RecursosFaltantesException;
 
 public class Chofer extends  Empleado{
 
@@ -16,6 +17,23 @@ public class Chofer extends  Empleado{
         this.categoriaLicencia = categoriaLicencia;
     
     }
+
+    public void ocupar() {
+        if(this.getEstado() == EstadoEmpleado.EN_ASISTENCIA) {
+            throw new RecursosFaltantesException("El Chofer " + this.getApellido() + " ya está ocupado en otra asistencia");
+        }
+        if(this.getEstado() == EstadoEmpleado.DE_LICENCIA) {
+            throw new RecursosFaltantesException("El chofer no está disponible para trabajar");
+        }
+        this.setEstado(EstadoEmpleado.EN_ASISTENCIA);
+    }
+
+    public void liberar() {
+        this.setEstado(EstadoEmpleado.DISPONIBLE);
+    }
+    
+    
+
 
     public String getCategoriaLicencia(){
         return categoriaLicencia;

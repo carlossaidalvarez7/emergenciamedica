@@ -23,34 +23,81 @@ public class Asistencia{
     private Chofer chofer; // atribuot para la relacion de asociacion con chofer
     private Medico medico;
 
-    public Asistencia(LocalDateTime fechaHoraInicio , LocalDateTime fechaHoraFin ,String observaciones, String accion, String descripcion, 
-        Vehiculo vehiculo , Chofer chofer , Medico medico){
+    public Asistencia(LocalDateTime fechaHoraInicio ,String observaciones, String accion, String descripcion){
 
-        if(fechaHoraFin.isBefore(fechaHoraInicio)){
-            throw new FechasInvalidasException("Error de lógica: La fecha/hora de fin no puede ser anterior al inicio");
-        }
 
-        if(vehiculo == null || chofer == null || medico  == null){
-            throw new RecursosFaltantesException("Error: Toda asistencia requiere un vehículo, un chofer y un médico asignados obligatoriamente");
-        }
-
-        if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER || vehiculo.getEstado() == EstadoVehiculo.EN_VIAJE){
-            throw new IllegalArgumentException("El vehículo no se puede utilizar para la asistencia porque está en taller o en viaje");
-        }
-
-        this.fechaHoraInicio = fechaHoraInicio;
-        this.fechaHoraFin = fechaHoraFin;
+        //this.fechaHoraInicio = fechaHoraInicio;
+        this.fechaHoraInicio= fechaHoraInicio;
         this.observaciones = observaciones;
         
         this.registros = new ArrayList<>();
-        this.registros.add(new RegistroAsistencia(fechaHoraFin, accion, descripcion)); //composicion entre asistencian e historial
+        this.registros.add(new RegistroAsistencia(fechaHoraInicio, "Solicitud Recibida", descripcion)); //composicion entre asistencian e historial
         
         this.enfermeros = new ArrayList<>();
-        this.vehiculo  = vehiculo;
-        this.chofer = chofer;
-        this.medico = medico;
+        //this.vehiculo  = vehiculo;
+        //this.chofer = chofer;
+        //this.medico = medico;
     
     }
+
+    public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero enfermero, Chofer unChofer){
+
+        if(unMedico == null || unVehiculo == null || unChofer  == null){
+            throw new RecursosFaltantesException("Error: Toda asistencia requiere un vehículo, un chofer y un médico asignados obligatoriamente");
+        }
+
+        unMedico.ocupar();
+        unVehiculo.ocupar();
+        unChofer.ocupar();
+
+        if(enfermero != null){
+            enfermero.ocupar();
+        }
+
+        this.medico = unMedico;
+        this.vehiculo = unVehiculo;
+        this.chofer = unChofer;
+        
+        if(enfermero != null){
+            enfermeros.add(enfermero);
+        }
+    }
+
+    public void finalizarAsistencia(LocalDateTime fechaFin, String resultadoAsistencia){
+        //evitamos que se finalice dos veces por error
+        if (fechaFin.isBefore(this.fechaHoraInicio)) {
+            throw new FechasInvalidasException("La fecha de fin no puede ser anterior al inicio");
+        }
+        
+        if (this.fechaHoraFin != null) {
+            throw new RuntimeException("Error: La asistencia ya fue finalizada.");
+        }
+
+        this.fechaHoraFin = fechaFin;
+
+        this.registros.add(new RegistroAsistencia(fechaFin, "Finalizada", resultadoAsistencia));
+
+        if(this.medico != null){
+            medico.liberar();
+        }
+
+        if(this.chofer != null){
+            chofer.liberar();
+        }
+
+        if(vehiculo != null){
+            vehiculo.liberarVehiculo();
+        }
+
+        for(Enfermero enf : this.enfermeros){
+            enf.liberarEnfermero();
+        }
+    }
+
+
+
+
+
 
     public void agregarEnfermero(Enfermero e){
         this.enfermeros.add(e);
@@ -59,8 +106,6 @@ public class Asistencia{
     public void agregarRegistro(RegistroAsistencia r){
         this.registros.add(r);
     }
-
-
 
     /*GETTERS*/
     public LocalDateTime getFechaHoraInicio(){ 

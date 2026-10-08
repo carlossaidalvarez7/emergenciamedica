@@ -45,4 +45,7 @@ public class AfiliadoTest {
         AfiliadoTitular afiliado3 = new AfiliadoTitular("Silva", "Jorge", "12345678", "11", -100.0, 40000.0);
 
     }
+
+
+   
 }

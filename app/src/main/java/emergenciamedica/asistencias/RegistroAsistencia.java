@@ -38,6 +38,9 @@ public class RegistroAsistencia{
         return this.getFechaHora().equals(registroEquals.getFechaHora());
     }
 
+    
+
+
     public LocalDateTime getFechaHora(){ 
         return fechaHora; 
     }
