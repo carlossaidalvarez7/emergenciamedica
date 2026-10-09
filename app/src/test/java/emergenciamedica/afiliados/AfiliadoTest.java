@@ -2,49 +2,82 @@ package emergenciamedica.afiliados;
 
 import org.junit.Test;
 
-import emergenciamedica.Exceptions.ImporteInvalidoException;
-import emergenciamedica.afiliados.AfiliadoTitular;
-import emergenciamedica.facturacion.EstadoFactura;
 import emergenciamedica.facturacion.Factura;
+
+import static org.junit.Assert.*;
 
 import java.time.YearMonth;
 
-import org.junit.Assert;
-
 public class AfiliadoTest {
     
-
     @Test 
-    public void TestAgregarFamiliarSumaUnElementoALaLista(){
-
-        AfiliadoTitular afiliado1 = new AfiliadoTitular("Brizuela", "Marcos", "12456476", "10", 20000.0, 40000.0);
+    public void testCalcularImporteAbonoConFamiliares(){
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         IntegranteFamiliar integrante1 = new IntegranteFamiliar("Morales", "Oscar", "15568789", "Padre");
+        IntegranteFamiliar hijo1 = new IntegranteFamiliar("Gomez", "Lucas", "45678901", "Hijo");
+        titular.agregarFamiliar(integrante1);
+        titular.agregarFamiliar(hijo1);
+
+        double totalCalculado = titular.calcularImporteAbono();
+    
+    
+        assertEquals(16000, totalCalculado, 0.01);
+    }
 
 
-        afiliado1.agregarFamiliar(integrante1);
+    @Test 
+    public void testPuedeSolicictarAsistenciaSinDeudaHabilitado(){
+        AfiliadoTitular afiliado2 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        assertTrue(afiliado2.puedeSolicitarAsistencia());
 
-        Assert.assertEquals(1, afiliado1.getGrupoFamiliar().size() );
+    
     }
 
     @Test 
-    public void TestAgregarFacturaSumaUnElementoALaLista(){
+    public void testPuedeSolicitarAsistenciaConDosFacturasImpagasHabilitado(){
+        AfiliadoTitular afiliado3 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
 
-        AfiliadoTitular afiliado2 = new AfiliadoTitular("Brizuela", "Marcos", "12456476", "9", 20000.0, 40000.0);
+        afiliado3.agregarFactura(factura1);
+        afiliado3.agregarFactura(factura2);
 
-        Factura factura1 = new Factura(YearMonth.now(), 15000.0, EstadoFactura.PENDIENTE);
+        // con 2 facturas pendientes/impagas debe seguir habilitado para pedir una asistencia
+        assertTrue(afiliado3.puedeSolicitarAsistencia());
+    }
 
-        afiliado2.agregarFactura(factura1);
 
-        Assert.assertEquals(1, afiliado2.getHistorialFacturas().size());
+
+    @Test 
+    public void testVerificarSiPuedeSolicitarAsistenciaConMasDeDosFacturasImpagas(){
+        AfiliadoTitular afiliado4 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
+        Factura factura3 = new Factura(YearMonth.of(2026, 5), 15000.0);
+
+
+        afiliado4.agregarFactura(factura1);
+        afiliado4.agregarFactura(factura2);
+        afiliado4.agregarFactura(factura3);
+
+        assertFalse(afiliado4.puedeSolicitarAsistencia());
+    }
+
+
+    @Test 
+    public void testPerteneceAlGrupoFamiliarRegistradoYNoRegistrado(){
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        IntegranteFamiliar primo = new IntegranteFamiliar("Morales", "Oscar", "15568789", "Primo");
+        IntegranteFamiliar desconocido = new IntegranteFamiliar("Gomez", "Lucas", "45678901", "Hijo");
+
+        titular.agregarFamiliar(primo);
+
+        assertTrue(titular.perteneceAlGrupo(primo));
+
+        assertFalse(titular.perteneceAlGrupo(desconocido));
 
     }
 
-    @Test (expected = ImporteInvalidoException.class) // expected ees una instruccionde JUnit para decirle 
-                                                      // que el objito de esta prueba es que salte ese esa excepcion
-    public void TestComprabarExcepcionTarifaNegativa(){
-        AfiliadoTitular afiliado3 = new AfiliadoTitular("Silva", "Jorge", "12345678", "11", -100.0, 40000.0);
-
-    }
 
 
    

@@ -1,6 +1,6 @@
 package emergenciamedica.afiliados;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 public class IntegranteFamiliar extends Persona{
     
@@ -27,7 +27,7 @@ public class IntegranteFamiliar extends Persona{
 
         IntegranteFamiliar integranteEquals = (IntegranteFamiliar) obj; //casteo
 
-        return this.getParentesco().equals(integranteEquals.getParentesco());
+        return this.getDni().equals(integranteEquals.getDni());
     }
 
     public String getParentesco(){

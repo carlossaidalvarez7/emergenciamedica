@@ -2,8 +2,9 @@ package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.afiliados.AfiliadoTitular;
+import emergenciamedica.afiliados.Persona;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 public class Solicitud{
 
@@ -14,30 +15,42 @@ public class Solicitud{
     private EstadoSolicitud estado;
     private Asistencia asistencia;
     private AfiliadoTitular afiliado;
-
-    public Solicitud(LocalDateTime fechaHora , String motivo , String ubicacion , String prioridad ,
-        EstadoSolicitud estado , AfiliadoTitular afiliado){
+    private Persona paciente; // perosona que solicita o recibe la atencion
+    
+    public Solicitud(LocalDateTime fechaHora , String motivo , String ubicacion , AfiliadoTitular afiliado,
+        Persona paciente){
 
         if(ubicacion == null || ubicacion.isBlank()){
             throw new DatoObligatorioFaltanteException("La solicitud requiere obligatoriamente de una ubicacion");
         }
-
-        if(motivo == null || motivo.isBlank()){
-            throw new DatoObligatorioFaltanteException("La solicitud requier obligatoriamente de un motovi");
+        
+        if (motivo == null || motivo.isBlank()) {
+            throw new DatoObligatorioFaltanteException("El motivo es obligatorio.");
         }
 
-        if(afiliado == null){
-            throw new DatoObligatorioFaltanteException("La solicitud requiere obligatoriamente de un afiliado");
+        if (afiliado == null || paciente == null) {
+            throw new DatoObligatorioFaltanteException("El afiliado y el paciente son obligatorios.");
         }
-  
+          
         this.fechaHora = fechaHora;
         this.motivo = motivo;
         this.ubicacion = ubicacion;
-        this.prioridad = prioridad;
-        this.estado = estado;
         this.afiliado = afiliado;
-        this.asistencia = null;
+        this.paciente = paciente;
+        this.estado = EstadoSolicitud.PENDIENTE;
     
+    }
+
+    public boolean esValidaParaAtencion() {
+        // 1. El titular no debe tener mora mayor a 2 meses
+        if (!this.afiliado.puedeSolicitarAsistencia()) {
+            return false;
+        }
+        // 2. El paciente debe ser el titular o pertenecer a su grupo familiar
+        if (!this.afiliado.perteneceAlGrupo(this.paciente)) {
+            return false;
+        }
+        return true;
     }
 
     // METODO EQUALS

@@ -1,11 +1,9 @@
 package emergenciamedica.facturacion;
 
-import java.nio.channels.FileChannel;
 import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
 
-import emergenciamedica.Exceptions.ImporteInvalidoException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.ImporteInvalidoException;
 
 public class Factura{
 
@@ -14,15 +12,19 @@ public class Factura{
     private EstadoFactura estado;
 
 
-    public Factura(YearMonth periodoMensual , Double importeTotal , EstadoFactura estado){
+    public Factura(YearMonth periodoMensual , Double importeTotal){
 
-        if(importeTotal < 0 || importeTotal == null){
+        if(periodoMensual == null){
+            throw new DatoObligatorioFaltanteException("El período mensual es obligatorio");
+        }
+
+        if(importeTotal == null || importeTotal < 0 ){
             throw new ImporteInvalidoException("El importe de la factura no puede ser un valor negativo");
         }
 
         this.periodoMensual = periodoMensual;
         this.importeTotal = importeTotal;
-        this.estado = estado;
+        this.estado = EstadoFactura.PENDIENTE;
     }
 
     // METODO EQUALS
@@ -36,6 +38,10 @@ public class Factura{
         }
         Factura facturaEquals  = (Factura) obj; //casteo 
         return this.getPeriodoMensual().equals(facturaEquals.getPeriodoMensual());
+    }
+
+    public void mercarComoPagada(){
+        this.estado = EstadoFactura.PAGADA;
     }
 
     public YearMonth getPeriodoMensual(){

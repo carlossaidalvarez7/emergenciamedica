@@ -1,7 +1,7 @@
 package emergenciamedica.personal;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
-import emergenciamedica.Exceptions.RecursosFaltantesException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+
 
 public class Enfermero extends Empleado{
     private String matricula;
@@ -17,18 +17,6 @@ public class Enfermero extends Empleado{
 		this.matricula = matricula;
 	}
 
-
-	public void ocupar(){
-		if(this.getEstado() == EstadoEmpleado.DE_LICENCIA || this.getEstado() == EstadoEmpleado.EN_ASISTENCIA){
-		throw new RecursosFaltantesException("El enfermero" + this.getApellido() + "no esta disponible (de licencia o en asistencia)");
-		}
-		this.setEstado(EstadoEmpleado.EN_ASISTENCIA);
-	}
-
-	public void liberarEnfermero(){
-		this.setEstado(EstadoEmpleado.DISPONIBLE);
-	}
-
 	//METODO EQUALS
 	@Override 
 	public boolean equals(Object obj){
@@ -40,7 +28,12 @@ public class Enfermero extends Empleado{
         }
 
 		Enfermero enferomeroEquals = (Enfermero) obj;
-		return this.getMatricula().equals(enferomeroEquals.getApellido());
+		return this.getMatricula().equals(enferomeroEquals.getMatricula());
+	}
+
+	@Override 
+	public int hashCode(){
+		return matricula.hashCode();
 	}
 
 	public String getMatricula(){

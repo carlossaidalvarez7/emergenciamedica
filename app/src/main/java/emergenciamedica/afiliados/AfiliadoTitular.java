@@ -3,9 +3,10 @@ package emergenciamedica.afiliados;
 import java.util.ArrayList;
 import java.util.List;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
-import emergenciamedica.Exceptions.ImporteInvalidoException;
 import emergenciamedica.asistencias.Solicitud;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.ImporteInvalidoException;
+import emergenciamedica.facturacion.EstadoFactura;
 import emergenciamedica.facturacion.Factura;
 
 public class AfiliadoTitular extends Persona{
@@ -35,6 +36,36 @@ public class AfiliadoTitular extends Persona{
         this.historialFacturas = new ArrayList<>();
         this.solicitud = new ArrayList<>();
         
+    }
+
+
+    //calcular el abono mensual
+    public double calcularImporteAbono() {
+        return this.tarifaBase + (this.grupoFamiliar.size() * this.tarifaFamiliar);
+    }
+
+
+    public boolean puedeSolicitarAsistencia(){
+        int facturasImpagas = 0; 
+        for(Factura f : historialFacturas){
+            if(f.getEstado() == EstadoFactura.PENDIENTE){
+                facturasImpagas++;
+            }
+        }
+        return facturasImpagas <= 2;
+    }
+
+
+    public boolean perteneceAlGrupo(Persona persona) {
+        if (this.equals(persona)) {
+            return true; // Es el mismo afiliado titular
+        }
+        for (IntegranteFamiliar familiar : this.grupoFamiliar) {
+            if (familiar.equals(persona)) {
+                return true; // Es uno de sus familiares
+        }
+    }
+        return false;
     }
 
     public String getNumeroAfiliado(){

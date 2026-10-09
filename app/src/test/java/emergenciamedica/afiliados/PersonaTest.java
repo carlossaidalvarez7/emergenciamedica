@@ -2,7 +2,7 @@ package emergenciamedica.afiliados;
 
 import org.junit.Test;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 public class PersonaTest {
     

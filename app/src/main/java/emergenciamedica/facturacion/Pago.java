@@ -2,7 +2,7 @@ package emergenciamedica.facturacion;
 
 import java.time.LocalDateTime;
 
-import emergenciamedica.Exceptions.ImporteInvalidoException;
+import emergenciamedica.exceptions.ImporteInvalidoException;
 
 public class Pago{
 
@@ -23,6 +23,9 @@ public class Pago{
         this.fechaPago = fechaPago;
         this.monto = monto;
         this.factura = factura;
+
+    // Al registrar el pago por el total, la factura pasa a estar cancelada
+        this.factura.mercarComoPagada();
 
     }
     

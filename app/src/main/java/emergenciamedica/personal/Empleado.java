@@ -1,8 +1,10 @@
 package emergenciamedica.personal;
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.afiliados.Persona;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.RecursosFaltantesException;
+import emergenciamedica.recursos.RecursoAsignable;
 
-public abstract class Empleado extends Persona{
+public abstract class Empleado extends Persona implements RecursoAsignable{
     
     private String legajo;
     private EstadoEmpleado estado;
@@ -10,7 +12,7 @@ public abstract class Empleado extends Persona{
     public Empleado(String apellido , String nombre , String dni , String legajo, EstadoEmpleado estado) {  
         super(apellido , nombre , dni);
 
-        if(legajo.isBlank()){
+        if(legajo.isBlank() || legajo == null){
             throw new DatoObligatorioFaltanteException("El número de legajo es obligatorio para registrar un empleado");
         }
 
@@ -23,6 +25,25 @@ public abstract class Empleado extends Persona{
         this.estado = estado;
 
     }
+
+    @Override 
+    public boolean estaDisponible() {
+        return this.estado == EstadoEmpleado.DISPONIBLE;
+    }
+
+    @Override
+    public void ocupar() {
+        if (!estaDisponible()) {
+            throw new RecursosFaltantesException("El empleado no está disponible.");
+        }
+        this.estado = EstadoEmpleado.EN_ASISTENCIA;
+    }
+
+    @Override
+    public void liberar() {
+        this.estado = EstadoEmpleado.DISPONIBLE;
+    }
+
 
     public String getLegajo(){
         return legajo;

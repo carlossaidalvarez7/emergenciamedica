@@ -1,8 +1,9 @@
 package emergenciamedica.recursos;
 
-import emergenciamedica.Exceptions.RecursosFaltantesException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.RecursosFaltantesException;
 
-public class Vehiculo{
+public class Vehiculo implements RecursoAsignable{
 
     private String patente;
     private String marca;
@@ -11,9 +12,8 @@ public class Vehiculo{
     private EstadoVehiculo estado;
 
     public Vehiculo(String patente , String marca , String modelo ,int anio , EstadoVehiculo estado ){
-        
-        if(patente.isBlank()){
-            throw new IllegalArgumentException("La patente del vehículo es obligatoria");
+        if(patente == null || patente.isBlank()){
+            throw new DatoObligatorioFaltanteException("La patente del vehículo es obligatoria");
         }
         this.patente = patente;
         this.marca = marca;
@@ -22,19 +22,25 @@ public class Vehiculo{
         this.estado = estado;
 
     }
-    public void ocupar() {
-    
-        if(this.estado == EstadoVehiculo.EN_VIAJE || this.estado == EstadoVehiculo.EN_TALLER){
-            throw new RecursosFaltantesException("El vehículo no está disponible para la asistencia (en viaje o en taller)");
-        }
-    
-    this.estado = EstadoVehiculo.EN_VIAJE; 
-    }
-    
-    public void liberarVehiculo(){
-        this.setEstado(EstadoVehiculo.DISPONIBLE);
+
+    @Override 
+    public boolean estaDisponible(){
+        return this.estado == EstadoVehiculo.DISPONIBLE;
     }
 
+    @Override 
+    public void ocupar(){
+        if(!estaDisponible()){
+            throw new RecursosFaltantesException("El vehiculo no esta disponible (en viaje o en taller) ");
+        }
+        this.estado = EstadoVehiculo.EN_VIAJE;
+    }
+
+    @Override 
+    public void liberar(){
+        this.estado = EstadoVehiculo.DISPONIBLE;
+    }
+  
     // METODO EQUALS
     @Override 
     public boolean equals(Object obj){ 

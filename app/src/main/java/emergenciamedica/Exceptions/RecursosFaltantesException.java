@@ -1,4 +1,4 @@
-package emergenciamedica.Exceptions;
+package emergenciamedica.exceptions;
 
 public class RecursosFaltantesException extends  RuntimeException{
     

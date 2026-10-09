@@ -2,7 +2,7 @@ package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
 
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 public class RegistroAsistencia{
 

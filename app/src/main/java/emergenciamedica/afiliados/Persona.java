@@ -1,6 +1,5 @@
 package emergenciamedica.afiliados;
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
-import emergenciamedica.Exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 
 public abstract class Persona{
@@ -11,15 +10,15 @@ public abstract class Persona{
 
     public Persona(String apellido , String nombre , String dni){
 
-        if(dni.length() != 8){
+        if(dni.length() != 8 || dni == null){
             throw new DatoObligatorioFaltanteException("La longitud del DNI es inválida. Se esperaban exactamente 8 caracteres.");
         }
 
-        if(apellido.isEmpty()){
+        if(apellido.isBlank() || apellido == null){
             throw new IllegalArgumentException("El argumento 'apellido' es obligatorio y no puede estar vacío");
         }
 
-        if(nombre.isEmpty()){
+        if(nombre.isBlank()){
             throw new IllegalArgumentException ("El argumento 'nombre' es obligatorio y no puede estar vacío");
         }
 
@@ -27,6 +26,24 @@ public abstract class Persona{
         this.nombre = nombre;
         this.dni = dni;
 
+    }
+
+    @Override 
+    public boolean equals(Object obj){
+        if(this == obj){
+            return true;
+        }
+        if(obj.getClass() == null || this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Persona personaEquals = (Persona) obj;
+        return this.getDni().equals(personaEquals.getDni());
+    }
+
+    @Override 
+    public int hashCode(){
+        return dni.hashCode();
     }
 
     public String getApellido(){
