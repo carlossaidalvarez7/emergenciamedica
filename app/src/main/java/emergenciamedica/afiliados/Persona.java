@@ -14,12 +14,12 @@ public abstract class Persona{
             throw new DatoObligatorioFaltanteException("La longitud del DNI es inválida. Se esperaban exactamente 8 caracteres.");
         }
 
-        if(apellido.isBlank() || apellido == null){
-            throw new IllegalArgumentException("El argumento 'apellido' es obligatorio y no puede estar vacío");
+        if(apellido == null || apellido.isBlank()){
+            throw new DatoObligatorioFaltanteException("El argumento 'apellido' es obligatorio y no puede estar vacío");
         }
 
-        if(nombre.isBlank()){
-            throw new IllegalArgumentException ("El argumento 'nombre' es obligatorio y no puede estar vacío");
+        if( nombre == null || nombre.isBlank()){
+            throw new DatoObligatorioFaltanteException ("El argumento 'nombre' es obligatorio y no puede estar vacío");
         }
 
         this.apellido = apellido;
