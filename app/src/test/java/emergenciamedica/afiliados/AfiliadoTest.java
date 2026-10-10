@@ -78,6 +78,16 @@ public class AfiliadoTest {
 
     }
 
+    @Test
+    public void testAfiliadoTitularGetters() {
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "AF-999", 10000.0, 3000.0);
+        assertEquals("AF-999", titular.getNumeroAfiliado());
+        assertEquals(10000.0, titular.getTarifaBase(), 0.01);
+        assertEquals(3000.0, titular.gettarifaFamiliar(), 0.01);
+        assertNotNull(titular.getHistorialFacturas());
+        assertNotNull(titular.getGrupoFamiliar());
+    }
+
 
 
    

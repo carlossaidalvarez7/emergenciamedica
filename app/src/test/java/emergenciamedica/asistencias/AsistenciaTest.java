@@ -108,5 +108,22 @@ public class AsistenciaTest {
         asistencia.finalizarAsistencia(LocalDateTime.now().minusDays(1), "Urgencia", "Fuera de peligro");
     }
 
+    @Test
+    public void testAsistenciaGetters() {
+        Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
+        Medico medico = new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DISPONIBLE, "MED-01", "Pediatría");
+        Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
+        
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Control de rutina");
+        asistencia.asignarRecursos(medico, vehiculo, enfermero, chofer);
+
+        assertEquals(medico, asistencia.getMedico());
+        assertEquals(vehiculo, asistencia.getVehiculo());
+        assertEquals(chofer, asistencia.getChofer());
+        assertFalse(asistencia.getEnfermeros().isEmpty());
+        assertNotNull(asistencia.getRegistros());
+    }
+
 
 }
