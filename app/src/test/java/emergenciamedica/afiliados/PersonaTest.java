@@ -1,6 +1,8 @@
 package emergenciamedica.afiliados;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.security.PublicKey;
@@ -47,6 +49,15 @@ public class PersonaTest {
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testPersonaApellidoInvalidoLanzarExcepcion(){
         IntegranteFamiliar integrante4 = new IntegranteFamiliar("", "Joaquin", "33456678", "Primo");
+    }
+
+    @Test
+    public void testPersonaEqualsCasosBordeYHashCode() {
+        IntegranteFamiliar p = new IntegranteFamiliar("Gomez", "Juan", "12345678", "Hijo");
+        assertFalse(p.equals(null));
+        assertFalse(p.equals("unTextoCualquiera"));
+        assertTrue(p.equals(p));
+        assertNotNull(p.hashCode());
     }
 
 }

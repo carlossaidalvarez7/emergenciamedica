@@ -14,13 +14,9 @@ public class VehiculoTest {
     public void testOcuparYLiberarVehiculoVerificarQueCambieDisponibilidad(){
 
         Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
-    
-        //Nace disponible
         assertTrue(vehiculo.estaDisponible());
-        // Al ocuparlo ya no estA disponible
         vehiculo.ocupar();
         assertFalse(vehiculo.estaDisponible());
-        // al liberarlo vuelve a estar disponible
         vehiculo.liberar();
         assertTrue(vehiculo.estaDisponible());
     }
@@ -49,5 +45,14 @@ public class VehiculoTest {
         assertTrue(vehiculo1.equals(vehiculo2));
         assertFalse(vehiculo1.equals(null));
 
+    }
+
+    @Test
+    public void testVehiculoGettersRestantes() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        assertEquals("AD1465", v.getPatente());
+        assertEquals("Ford", v.getMarca());
+        assertEquals("Raptor", v.getModelo());
+        assertEquals(2026, v.getAnio());
     }
 }

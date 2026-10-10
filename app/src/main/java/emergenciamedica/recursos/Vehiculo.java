@@ -67,7 +67,7 @@ public class Vehiculo implements RecursoAsignable{
         return modelo;
     }
 
-    public int getAño(){
+    public int getAnio(){
         return anio;
     }
 

@@ -3,7 +3,7 @@ package emergenciamedica.facturacion;
 import java.time.YearMonth;
 import static org.junit.Assert.*;
 import org.junit.Test;
-
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.exceptions.ImporteInvalidoException;
 
 public class FacturaTest {
@@ -38,6 +38,11 @@ public class FacturaTest {
         Factura factura2 = new Factura(YearMonth.of(2026, 4), 2000.0);
 
         assertTrue(factura1.equals(factura2));
-        
+
+    }
+
+    @Test(expected = DatoObligatorioFaltanteException.class)
+    public void testCrearFacturaPeriodoNullLanzaExcepcion() {
+        Factura factura1 = new Factura(null, 1000.0);
     }
 }
