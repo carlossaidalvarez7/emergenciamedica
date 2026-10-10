@@ -88,6 +88,18 @@ public class AfiliadoTest {
         assertNotNull(titular.getGrupoFamiliar());
     }
 
+    @Test
+    public void testAfiliadoTitularSettersRestantes() {
+        AfiliadoTitular t = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        t.setNumeroAfiliado("A-999");
+        t.setTarifaBase(15000.0);
+        t.setTarifaFamiliar(4000.0);
+
+        assertEquals("A-999", t.getNumeroAfiliado());
+        assertEquals(15000.0, t.getTarifaBase(), 0.01);
+        assertEquals(4000.0, t.gettarifaFamiliar(), 0.01);
+    }
+
 
 
    

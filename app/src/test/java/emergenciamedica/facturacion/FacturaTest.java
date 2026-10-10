@@ -45,4 +45,16 @@ public class FacturaTest {
     public void testCrearFacturaPeriodoNullLanzaExcepcion() {
         Factura factura1 = new Factura(null, 1000.0);
     }
+
+    @Test
+    public void testFacturaSettersYGettersRestantes() {
+        Factura f = new Factura(YearMonth.of(2026, 1), 5000.0);
+        f.setImporteTotal(8000.0);
+        f.setPeriodoMensual(YearMonth.of(2026, 2));
+        f.setEstado(EstadoFactura.PAGADA);
+
+        assertEquals(8000.0, f.getImporteTotal(), 0.01);
+        assertEquals(YearMonth.of(2026, 2), f.getPeriodoMensual());
+        assertEquals(EstadoFactura.PAGADA, f.getEstado());
+    }
 }
