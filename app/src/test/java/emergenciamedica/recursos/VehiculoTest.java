@@ -40,4 +40,14 @@ public class VehiculoTest {
         Vehiculo vehiculo = new Vehiculo(null, "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
 
     }
+
+    @Test 
+    public void testVerificarMetodoEquals(){
+        Vehiculo vehiculo1 = new Vehiculo("AC-149", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Vehiculo vehiculo2 = new Vehiculo("AC-149", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+
+        assertTrue(vehiculo1.equals(vehiculo2));
+        assertFalse(vehiculo1.equals(null));
+
+    }
 }

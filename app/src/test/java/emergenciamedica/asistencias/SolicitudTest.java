@@ -53,4 +53,15 @@ public class SolicitudTest {
     
         assertFalse(solicitud.esValidaParaAtencion());
     }
+
+    @Test 
+    public void testVerificarGetters(){
+        AfiliadoTitular titular = new AfiliadoTitular("Alvarez", "Carlos", "12345678", "AF-01", 10000.0, 3000.0);
+        Solicitud solicitud1 = new Solicitud(LocalDateTime.now(), "Urgencia", "Calle 1", titular, titular);
+
+        assertEquals("Urgencia", solicitud1.getMotivo());
+        assertEquals("Calle 1", solicitud1.getUbicacion());
+        assertEquals(titular, solicitud1.getAfiliado());
+        assertEquals(titular, solicitud1.getPaciente());
+    }
 }

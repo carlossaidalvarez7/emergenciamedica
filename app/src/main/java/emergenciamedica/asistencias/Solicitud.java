@@ -68,6 +68,10 @@ public class Solicitud{
     }
 
     /*GETTERS*/
+    public Persona getPaciente(){
+        return paciente;
+    }
+
     public LocalDateTime getFechaHora(){ 
         return fechaHora; 
     }

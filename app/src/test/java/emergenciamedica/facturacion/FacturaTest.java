@@ -31,4 +31,13 @@ public class FacturaTest {
 
 
     }
+
+    @Test 
+    public void testFacturaEquals(){
+        Factura factura1 = new Factura(YearMonth.of(2026, 4), 2000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 2000.0);
+
+        assertTrue(factura1.equals(factura2));
+        
+    }
 }
