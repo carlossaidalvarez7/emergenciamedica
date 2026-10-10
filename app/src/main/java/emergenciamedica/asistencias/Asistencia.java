@@ -138,9 +138,9 @@ public class Asistencia{
     }
 
     public void setVehiculo(Vehiculo vehiculo){ 
-    if(vehiculo == null){ throw new RecursosFaltantesException("..."); }
-    if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER){ throw new IllegalArgumentException(""); }
-    this.vehiculo = vehiculo; 
+        if(vehiculo == null){ throw new RecursosFaltantesException(""); }
+        if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER){ throw new IllegalArgumentException(""); }
+        this.vehiculo = vehiculo; 
     }
 
     public void setChofer(Chofer chofer){ 

@@ -64,4 +64,14 @@ public class SolicitudTest {
         assertEquals(titular, solicitud1.getAfiliado());
         assertEquals(titular, solicitud1.getPaciente());
     }
+
+    @Test
+    public void testSolicitudEquals() {
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        LocalDateTime fecha = LocalDateTime.now();
+        Solicitud s1 = new Solicitud(fecha, "Urgencia", "Calle 1", titular, titular);
+        Solicitud s2 = new Solicitud(fecha, "Urgencia", "Calle 1", titular, titular);
+
+        assertTrue(s1.equals(s2));
+    }
 }
