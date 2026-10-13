@@ -1,6 +1,8 @@
-package emergenciamedica.recursos;
+package emergenciamedica.repositorios;
 
 import java.util.List;
+
+import emergenciamedica.recursos.Vehiculo;
 
 public interface VehiculoRepository {
 

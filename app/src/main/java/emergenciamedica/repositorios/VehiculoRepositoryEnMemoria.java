@@ -1,9 +1,10 @@
-package emergenciamedica.recursos;
+package emergenciamedica.repositorios;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.recursos.Vehiculo;
 
 public class VehiculoRepositoryEnMemoria implements VehiculoRepository {
 

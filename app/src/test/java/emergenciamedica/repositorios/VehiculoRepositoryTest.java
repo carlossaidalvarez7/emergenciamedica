@@ -1,4 +1,4 @@
-package emergenciamedica.recursos;
+package emergenciamedica.repositorios;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -8,6 +8,11 @@ import static org.junit.Assert.assertTrue;
 import java.util.List;
 
 import org.junit.Test;
+
+import emergenciamedica.recursos.EstadoVehiculo;
+import emergenciamedica.recursos.Vehiculo;
+import emergenciamedica.repositorios.VehiculoRepository;
+import emergenciamedica.repositorios.VehiculoRepositoryEnMemoria;
 
 public class VehiculoRepositoryTest {
     
