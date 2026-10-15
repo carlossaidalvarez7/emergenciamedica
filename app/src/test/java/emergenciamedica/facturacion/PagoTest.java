@@ -15,7 +15,7 @@ public class PagoTest {
     public void testCrearPagoDeFacturaYMarcarlaComoPagada(){
 
         Factura factura = new Factura(YearMonth.of(2026, 4), 10000.0);
-        Pago pagarFactura = new Pago(LocalDateTime.now(), 10000.0, factura);
+         new Pago(LocalDateTime.now(), 10000.0, factura);
         
         //factura.agregarPago(pagarFactura);
         assertEquals(EstadoFactura.PAGADA, factura.getEstado());
@@ -26,7 +26,7 @@ public class PagoTest {
     public void testCrearPagoMontoNegativoLanzaExcepcion(){
 
         Factura factura = new Factura(YearMonth.of(2026, 4), 10000.0);
-        Pago pagarFactura = new Pago(LocalDateTime.now(), -200.0, factura);
+        new Pago(LocalDateTime.now(), -200.0, factura);
 
     }
 

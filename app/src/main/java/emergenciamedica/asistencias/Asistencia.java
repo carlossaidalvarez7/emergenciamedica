@@ -63,21 +63,15 @@ public class Asistencia{
         if(this.fechaHoraFin != null){
             throw new IllegalStateException("La asistencia ya se encuentra finalizada.");
         }
-
         if(fechaFin == null || fechaFin.isBefore(fechaHoraInicio)){
             throw new FechasInvalidasException("La fecha fin no puese ser nula ni anterior a la fecha inicio");
         }
-
-
         if(tipoAtencion == null || tipoAtencion.isBlank() || diagnostico == null || diagnostico.isBlank()){
             throw new DatoObligatorioFaltanteException("el tipo de atencion y el diagnostico sob obligatorios");
         }
-
-
         this.fechaHoraFin = fechaFin;
         this.tipoAtencion = tipoAtencion;
         this.diagnostico = diagnostico;
-
 
         this.medico.liberar();
         this.chofer.liberar();

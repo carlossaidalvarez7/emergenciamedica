@@ -12,23 +12,17 @@ public class PersonaTest{
     
     @Test(expected = DatoObligatorioFaltanteException.class)
     public void testCrearPersonaConApellidoVacioLanzaExcepcion(){
-
-        AfiliadoTitular t = new AfiliadoTitular("", "Mikeas", "12345678", "25", 10000.0, 5000.0);
-    
+        new AfiliadoTitular("", "Mikeas", "12345678", "25", 10000.0, 5000.0);
     }
 
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testCrearPersonaConDniIncorrectoLanzaExcepcion(){
-
-        AfiliadoTitular t = new AfiliadoTitular("Suarez", "Ramon", "345665789", "21", 10000.0, 40000.0);
-
+        new AfiliadoTitular("Suarez", "Ramon", "345665789", "21", 10000.0, 40000.0);
     }
 
     @Test(expected = DatoObligatorioFaltanteException.class)
     public void testCrearPersonaConNombreVacioLanzaExcepcion(){
-
-        AfiliadoTitular t = new AfiliadoTitular("Gomez", "", "12345678", "25", 10000.0, 5000.0);
-    
+        new AfiliadoTitular("Gomez", "", "12345678", "25", 10000.0, 5000.0);
     }
 
     @Test 
@@ -45,16 +39,12 @@ public class PersonaTest{
 
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testPersonaDniInvalidoLanzarExcepcion(){
-
-        IntegranteFamiliar f = new IntegranteFamiliar("Lopez", "Joaquin", "3345667823434", "Primo");
-    
+        new IntegranteFamiliar("Lopez", "Joaquin", "3345667823434", "Primo");
     }
 
     @Test(expected = DatoObligatorioFaltanteException.class)
     public void testPersonaApellidoInvalidoLanzarExcepcion(){
-
-        IntegranteFamiliar f = new IntegranteFamiliar("", "Joaquin", "33456678", "Primo");
-    
+        new IntegranteFamiliar("", "Joaquin", "33456678", "Primo");
     }
 
     @Test

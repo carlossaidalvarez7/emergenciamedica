@@ -8,7 +8,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
-import emergenciamedica.facturacion.EstadoFactura;
 import emergenciamedica.facturacion.Factura;
 
 public class AfiliadoTest{
@@ -40,8 +39,8 @@ public class AfiliadoTest{
     public void testPuedeSolicitarAsistenciaConDosFacturasImpagasHabilitado(){
 
         AfiliadoTitular afiliado3 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
-        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0, EstadoFactura.PENDIENTE);
-        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0, EstadoFactura.PENDIENTE);
+        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
         
         afiliado3.agregarFactura(factura1);
         afiliado3.agregarFactura(factura2);
@@ -56,9 +55,9 @@ public class AfiliadoTest{
 
         AfiliadoTitular afiliado4 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         
-        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0, EstadoFactura.PENDIENTE);
-        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0, EstadoFactura.PENDIENTE);
-        Factura factura3 = new Factura(YearMonth.of(2026, 5), 15000.0, EstadoFactura.PENDIENTE);
+        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
+        Factura factura3 = new Factura(YearMonth.of(2026, 5), 15000.0);
 
         afiliado4.agregarFactura(factura1);
         afiliado4.agregarFactura(factura2);

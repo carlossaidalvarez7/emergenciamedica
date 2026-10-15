@@ -33,7 +33,7 @@ public class VehiculoTest {
 
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testCrearVehiculoConPatenteVaciaLanzarExcepcio(){
-        Vehiculo vehiculo = new Vehiculo(null, "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        new Vehiculo(null, "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
 
     }
 

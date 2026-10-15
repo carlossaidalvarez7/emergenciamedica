@@ -29,22 +29,17 @@ public class AsistenciaTest {
 
         asistencia.asignarRecursos(medico1, ambulancia, enfermero1, chofer1);
 
-        
         assertFalse(ambulancia.estaDisponible());
         assertFalse(chofer1.estaDisponible());
         assertFalse(medico1.estaDisponible());
         assertFalse(enfermero1.estaDisponible());
-
-
     }
 
 
     @Test (expected = RecursosFaltantesException.class)
     public void testNoSePuedeUtilizarUnVehiculoEnEstadoTaller(){
         Vehiculo ambulancia = new Vehiculo("AD1245", "toyota", "Hilux", 2026, EstadoVehiculo.EN_TALLER);
-
-        ambulancia.ocupar();
-        
+        ambulancia.ocupar();   
     }
 
 

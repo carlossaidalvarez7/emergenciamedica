@@ -43,20 +43,15 @@ public class Solicitud{
     }
 
     public boolean esValidaParaAtencion(){
-
         // 1. El titular no debe tener mora mayor a 2 meses
         if(!this.afiliado.puedeSolicitarAsistencia()){
-
             return false;
-
         }
         // 2. El paciente debe ser el titular o pertenecer a su grupo familiar
         if(!this.afiliado.perteneceAlGrupo(this.paciente)){
 
             return false;
-
         }
-
         return true;
         
     }
@@ -64,37 +59,23 @@ public class Solicitud{
     // METODO EQUALS
     @Override 
     public boolean equals(Object obj){
-
         if(this == obj){
-        
             return true;
-        
         }
-
         if(obj == null || this.getClass() != obj.getClass()){
-
             return false;
-
-        }
-        
+        }      
         Solicitud solicitudEquals = (Solicitud) obj;
-        
         if(this.fechaHora == null || solicitudEquals.getFechaHora() == null || this.afiliado == null){
-
             return false;
-
         }
-
         return this.getAfiliado().equals(solicitudEquals.getAfiliado()) 
             && this.fechaHora.equals(solicitudEquals.getFechaHora());
-
     }
 
     @Override
     public int hashCode(){
-
         return Objects.hash(afiliado, fechaHora);
-    
     }
 
     /*GETTERS*/

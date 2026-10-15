@@ -20,7 +20,7 @@ public class EmpleadoTest {
 
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testCrearMedicoSinMatriculaLanzarExcepcion(){
-        Empleado Medico1 = new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DE_LICENCIA, null, "Pediatría");
+        new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DE_LICENCIA, null, "Pediatría");
 
     }
 

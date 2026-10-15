@@ -31,7 +31,7 @@ public class FacturaTest{
     @Test (expected = ImporteInvalidoException.class)
     public void testCrearFacturaConImporteInvalidaLanzarExcepcion(){
 
-        Factura factura = new Factura(YearMonth.of(2026, 4), -500.0);
+        new Factura(YearMonth.of(2026, 4), -500.0);
 
     }
 
@@ -47,9 +47,7 @@ public class FacturaTest{
 
     @Test(expected = DatoObligatorioFaltanteException.class)
     public void testCrearFacturaPeriodoNullLanzaExcepcion(){
-
-        Factura factura1 = new Factura(null, 1000.0);
-
+        new Factura(null, 1000.0);
     }
 
     @Test

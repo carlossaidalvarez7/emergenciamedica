@@ -50,7 +50,7 @@ public class SolicitudTest{
     public void testCrearSolicitudSinUbicacionLanzarExcepcion(){
 
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
-        Solicitud solicitud1 = new Solicitud(LocalDateTime.now(), "Dolor en el pecho ", null, titular, titular);
+        new Solicitud(LocalDateTime.now(), "Dolor en el pecho ", null, titular, titular);
     
     }
 
