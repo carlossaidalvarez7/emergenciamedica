@@ -3,7 +3,6 @@ package emergenciamedica.afiliados;
 import java.util.ArrayList;
 import java.util.List;
 
-import emergenciamedica.asistencias.Solicitud;
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.exceptions.ImporteInvalidoException;
 import emergenciamedica.facturacion.EstadoFactura;
@@ -16,7 +15,7 @@ public class AfiliadoTitular extends Persona{
     private Double tarifaFamiliar;
     private List<IntegranteFamiliar> grupoFamiliar; 
     private List<Factura> historialFacturas;
-    private List<Solicitud> solicitud; // atributo para la relacion de asocicacion con clase Solicitud
+    //private List<Solicitud> solicitud; // atributo para la relacion de asocicacion con clase Solicitud
 
     public AfiliadoTitular(String apellido , String nombre , String dni , String numeroAfiliado , Double tarifaBase , 
         Double tarifaFamiliar){
@@ -34,7 +33,7 @@ public class AfiliadoTitular extends Persona{
         this.tarifaFamiliar = tarifaFamiliar;
         this.grupoFamiliar = new ArrayList<>();
         this.historialFacturas = new ArrayList<>();
-        this.solicitud = new ArrayList<>();
+        //this.solicitud = new ArrayList<>();
         
     }
 
@@ -76,7 +75,7 @@ public class AfiliadoTitular extends Persona{
         return this.tarifaBase;
     }
 
-    public Double gettarifaFamiliar(){
+    public Double getTarifaFamiliar(){
         return this.tarifaFamiliar;
     }
 
