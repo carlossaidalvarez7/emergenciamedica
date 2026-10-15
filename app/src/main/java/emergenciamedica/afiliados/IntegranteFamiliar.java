@@ -34,9 +34,7 @@ public class IntegranteFamiliar extends Persona{
 
     @Override
     public int hashCode(){
-    
         return Objects.hash(getDni());
-    
     }
 
     public String getParentesco(){

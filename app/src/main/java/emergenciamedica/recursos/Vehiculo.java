@@ -14,16 +14,11 @@ public class Vehiculo implements RecursoAsignable{
     private EstadoVehiculo estado;
 
     public Vehiculo(String patente , String marca , String modelo ,int anio , EstadoVehiculo estado ){
-
         if(patente == null || patente.isBlank()){
-
             throw new DatoObligatorioFaltanteException("La patente del vehiculo es obligatoria");
-
         }
         if(estado == null){
-
             throw new DatoObligatorioFaltanteException("El estado del vehiculo es obligatorio");
-
         }
 
         this.patente = patente;
@@ -36,54 +31,38 @@ public class Vehiculo implements RecursoAsignable{
 
     @Override 
     public boolean estaDisponible(){
-
         return this.estado == EstadoVehiculo.DISPONIBLE;
-
     }
 
     @Override 
     public void ocupar(){
-
         if(!estaDisponible()){
-
             throw new RecursosFaltantesException("El vehiculo no esta disponible (en viaje o en taller) ");
-
         }
-
-        this.estado = EstadoVehiculo.EN_VIAJE;
-        
+        this.estado = EstadoVehiculo.EN_VIAJE;       
     }
 
     @Override 
     public void liberar(){
-
         this.estado = EstadoVehiculo.DISPONIBLE;
-
     }
 
     // METODO EQUALS
     @Override 
     public boolean equals(Object obj){ 
         if(this == obj){ // con esto se compara si entan en la misma direccion de memoria
-
             return true;
-
         }
         if(obj == null || this.getClass() != obj.getClass()){ //verificamos que el objeto no sea nulo o que no estemos comparando con otra clase
             return false;
-
         }
-
         Vehiculo vehiculo  = (Vehiculo) obj; //Casteo
         return this.getPatente().equals(vehiculo.getPatente());
-
     }
 
     @Override
     public int hashCode(){
-
         return Objects.hash(patente);
-
     }
 
     /*GETTERS*/
