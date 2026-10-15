@@ -12,27 +12,17 @@ public class Factura{
     private Double importeTotal;
     private EstadoFactura estado;
 
-
-    public Factura(YearMonth periodoMensual , Double importeTotal , EstadoFactura estado){
-
+   
+    public Factura(YearMonth periodoMensual , Double importeTotal ){
         if(periodoMensual == null){
             throw new DatoObligatorioFaltanteException("El período mensual es obligatorio");
         }
-
         if(importeTotal == null || importeTotal < 0 ){
             throw new ImporteInvalidoException("El importe de la factura no puede ser un valor negativo");
         }
-
         this.periodoMensual = periodoMensual;
         this.importeTotal = importeTotal;
-        this.estado = estado;
-        //this.estado = EstadoFactura.PENDIENTE;
-    }
-
-    public Factura(YearMonth periodoMensual, Double importeTotal){
-
-        this(periodoMensual, importeTotal, EstadoFactura.PENDIENTE);
-    
+        this.estado = EstadoFactura.PENDIENTE;
     }
 
     // METODO EQUALS
