@@ -1,24 +1,152 @@
 package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Asistencia {
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
+import emergenciamedica.exceptions.FechasInvalidasException;
+import emergenciamedica.exceptions.RecursosFaltantesException;
+import emergenciamedica.personal.Chofer;
+import emergenciamedica.personal.Enfermero;
+import emergenciamedica.personal.Medico;
+import emergenciamedica.recursos.EstadoVehiculo;
+import emergenciamedica.recursos.Vehiculo;
+
+public class Asistencia{
 
     private LocalDateTime fechaHoraInicio;
     private LocalDateTime fechaHoraFin;
-    private String tipoAsistencia;
-    private String observaciones;
-    private Historial historial; // atributo para trabajarlo con la composicion
+    private String tipoAtencion;
+    private String diagnostico;
+    
+    private Vehiculo vehiculo; // atribuyp para ña relacion de asociacion con vehiculo
+    private Chofer chofer; // atribuot para la relacion de asociacion con chofer
+    private Medico medico;
+    private List<Enfermero> enfermeros; //atributo para la relacion de asociacion
 
+    private List<RegistroAsistencia> registros; // atributo para trabajarlo con la composicion
+    
+    public Asistencia(LocalDateTime fechaHoraInicio , String descripcionInicial){
+        if (fechaHoraInicio == null) {
+            throw new DatoObligatorioFaltanteException("La fecha de inicio es obligatoria.");
+        }
 
+        this.fechaHoraInicio= fechaHoraInicio;
+        this.enfermeros = new ArrayList<>();
+        this.registros = new ArrayList<>();
 
-    public Asistencia(LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin, String tipoAsistencia,String observaciones,
-        Historial historial) 
-        {
-        this.fechaHoraInicio = fechaHoraInicio;
-        this.fechaHoraFin = fechaHoraFin;
-        this.tipoAsistencia = tipoAsistencia;
-        this.observaciones = observaciones;
-        this.historial = new Historial(fechaHoraFin, "Registro Inicial", observaciones); //composicion entre asistencian e historial
+        // registro inicial del historiall
+        this.registros.add(new RegistroAsistencia(fechaHoraInicio, " Iniciada", descripcionInicial)); //composicion entre asistencian e historial
+    
     }
+
+    public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero unEnfermero, Chofer unChofer){
+
+        if(unMedico == null || unVehiculo == null || unChofer  == null){
+            throw new RecursosFaltantesException("se requiere obligatoriamente: movil, chofer, medico y enfermero");
+        }
+
+        unMedico.ocupar();
+        unVehiculo.ocupar();
+        unChofer.ocupar();
+        unEnfermero.ocupar();
+
+        this.medico = unMedico;
+        this.vehiculo = unVehiculo;
+        this.chofer = unChofer;
+        this.enfermeros.add(unEnfermero);
+        
+    }
+
+    public void finalizarAsistencia(LocalDateTime fechaFin, String tipoAtencion, String diagnostico){
+        if(this.fechaHoraFin != null){
+            throw new IllegalStateException("La asistencia ya se encuentra finalizada.");
+        }
+        if(fechaFin == null || fechaFin.isBefore(fechaHoraInicio)){
+            throw new FechasInvalidasException("La fecha fin no puese ser nula ni anterior a la fecha inicio");
+        }
+        if(tipoAtencion == null || tipoAtencion.isBlank() || diagnostico == null || diagnostico.isBlank()){
+            throw new DatoObligatorioFaltanteException("el tipo de atencion y el diagnostico sob obligatorios");
+        }
+        this.fechaHoraFin = fechaFin;
+        this.tipoAtencion = tipoAtencion;
+        this.diagnostico = diagnostico;
+
+        this.medico.liberar();
+        this.chofer.liberar();
+        this.vehiculo.liberar();
+
+        for(int i = 0; i < this.enfermeros.size(); i++){
+            this.enfermeros.get(i).liberar();
+        }
+
+        this.registros.add(new RegistroAsistencia(fechaFin, "finalizada", "Atencion:" + tipoAtencion + " Diagnostico:" + diagnostico));
+        
+    }
+    
+
+    public void agregarEnfermero(Enfermero e){
+        this.enfermeros.add(e);
+    }
+
+    public void agregarRegistro(RegistroAsistencia r){
+        this.registros.add(r);
+    }
+
+    /*GETTERS*/
+    public LocalDateTime getFechaHoraInicio(){ 
+        return fechaHoraInicio; 
+    }
+    public LocalDateTime getFechaHoraFin(){ 
+        return fechaHoraFin; 
+    }
+    public String getTipoAtencion(){
+        return tipoAtencion;
+    }
+    public String getDiagnostico() {
+        return diagnostico;
+    }
+    public Vehiculo getVehiculo(){ 
+        return vehiculo;
+    }
+    public Chofer getChofer(){ 
+        return chofer; 
+    }
+
+    public Medico getMedico(){ 
+        return medico; 
+    }
+    public List<RegistroAsistencia> getRegistros(){ 
+        return this.registros; 
+    }
+    public List<Enfermero> getEnfermeros(){     
+        return this.enfermeros; 
+    }
+
+    /*SETTERS*/
+    public void setFechaHoraInicio(LocalDateTime fechaHoraInicio){
+        this.fechaHoraInicio = fechaHoraInicio; 
+    }
+    public void setFechaHoraFin(LocalDateTime fechaHoraFin){ 
+        this.fechaHoraFin = fechaHoraFin; 
+    }
+    public void setTipoAtencion(String tipoAtencion) {
+        this.tipoAtencion = tipoAtencion;
+    }
+    public void setDiagnostico(String diagnostico) {
+        this.diagnostico = diagnostico;
+    }
+    public void setVehiculo(Vehiculo vehiculo){ 
+        if(vehiculo == null){ throw new RecursosFaltantesException(""); }
+        if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER){ throw new IllegalArgumentException(""); }
+        this.vehiculo = vehiculo; 
+    }
+    public void setChofer(Chofer chofer){ 
+        this.chofer = chofer; 
+    }
+    public void setMedico(Medico medico){ 
+        this.medico = medico; 
+    }
+
 }

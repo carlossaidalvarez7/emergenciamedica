@@ -1,9 +1,7 @@
 package emergenciamedica.asistencias;
 
-public enum EstadoSolicitud {
+public enum EstadoSolicitud{
 
-    PENDIENTE,
-    EN_CURSO,
-    RESUELTA
+    PENDIENTE, EN_CURSO, RESUELTA
 
 }
