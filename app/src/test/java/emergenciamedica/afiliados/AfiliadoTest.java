@@ -31,7 +31,8 @@ public class AfiliadoTest {
         double totalCalculado = titular.calcularImporteAbono();
     
         assertEquals(16000, totalCalculado, 0.01);
-
+    }
+    
     @Test 
     public void registrarPagoActualizaSituacionDelAfiliado(){
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
