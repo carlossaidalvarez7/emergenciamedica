@@ -1,5 +1,7 @@
 package emergenciamedica.afiliados;
 
+import java.util.Objects;
+
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
 public class IntegranteFamiliar extends Persona{
@@ -30,6 +32,11 @@ public class IntegranteFamiliar extends Persona{
         return this.getDni().equals(integranteEquals.getDni());
     }
 
+    @Override
+    public int hashCode(){
+        return Objects.hash(getDni());
+    }
+
     public String getParentesco(){
         return this.parentesco;
     }
@@ -38,5 +45,4 @@ public class IntegranteFamiliar extends Persona{
         this.parentesco = parentesco;
     }
     
-
 }

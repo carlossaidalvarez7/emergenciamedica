@@ -27,19 +27,18 @@ public class Asistencia{
 
     private List<RegistroAsistencia> registros; // atributo para trabajarlo con la composicion
     
- 
     public Asistencia(LocalDateTime fechaHoraInicio , String descripcionInicial){
         if (fechaHoraInicio == null) {
             throw new DatoObligatorioFaltanteException("La fecha de inicio es obligatoria.");
         }
 
-   
         this.fechaHoraInicio= fechaHoraInicio;
         this.enfermeros = new ArrayList<>();
         this.registros = new ArrayList<>();
 
         // registro inicial del historiall
         this.registros.add(new RegistroAsistencia(fechaHoraInicio, " Iniciada", descripcionInicial)); //composicion entre asistencian e historial
+    
     }
 
     public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero unEnfermero, Chofer unChofer){
@@ -58,27 +57,21 @@ public class Asistencia{
         this.chofer = unChofer;
         this.enfermeros.add(unEnfermero);
         
-}
+    }
 
     public void finalizarAsistencia(LocalDateTime fechaFin, String tipoAtencion, String diagnostico){
         if(this.fechaHoraFin != null){
             throw new IllegalStateException("La asistencia ya se encuentra finalizada.");
         }
-
         if(fechaFin == null || fechaFin.isBefore(fechaHoraInicio)){
             throw new FechasInvalidasException("La fecha fin no puese ser nula ni anterior a la fecha inicio");
         }
-
-
         if(tipoAtencion == null || tipoAtencion.isBlank() || diagnostico == null || diagnostico.isBlank()){
             throw new DatoObligatorioFaltanteException("el tipo de atencion y el diagnostico sob obligatorios");
         }
-
-
         this.fechaHoraFin = fechaFin;
         this.tipoAtencion = tipoAtencion;
         this.diagnostico = diagnostico;
-
 
         this.medico.liberar();
         this.chofer.liberar();
@@ -105,14 +98,18 @@ public class Asistencia{
     public LocalDateTime getFechaHoraInicio(){ 
         return fechaHoraInicio; 
     }
-
     public LocalDateTime getFechaHoraFin(){ 
         return fechaHoraFin; 
+    }
+    public String getTipoAtencion(){
+        return tipoAtencion;
+    }
+    public String getDiagnostico() {
+        return diagnostico;
     }
     public Vehiculo getVehiculo(){ 
         return vehiculo;
     }
-
     public Chofer getChofer(){ 
         return chofer; 
     }
@@ -120,7 +117,6 @@ public class Asistencia{
     public Medico getMedico(){ 
         return medico; 
     }
-
     public List<RegistroAsistencia> getRegistros(){ 
         return this.registros; 
     }
@@ -132,21 +128,23 @@ public class Asistencia{
     public void setFechaHoraInicio(LocalDateTime fechaHoraInicio){
         this.fechaHoraInicio = fechaHoraInicio; 
     }
-
     public void setFechaHoraFin(LocalDateTime fechaHoraFin){ 
         this.fechaHoraFin = fechaHoraFin; 
     }
-
+    public void setTipoAtencion(String tipoAtencion) {
+        this.tipoAtencion = tipoAtencion;
+    }
+    public void setDiagnostico(String diagnostico) {
+        this.diagnostico = diagnostico;
+    }
     public void setVehiculo(Vehiculo vehiculo){ 
         if(vehiculo == null){ throw new RecursosFaltantesException(""); }
         if(vehiculo.getEstado() == EstadoVehiculo.EN_TALLER){ throw new IllegalArgumentException(""); }
         this.vehiculo = vehiculo; 
     }
-
     public void setChofer(Chofer chofer){ 
         this.chofer = chofer; 
     }
-
     public void setMedico(Medico medico){ 
         this.medico = medico; 
     }

@@ -22,12 +22,12 @@ public class RegistroAsistenciaTest {
 
     @Test (expected = DatoObligatorioFaltanteException.class)
     public void testRegistroSinFechaLanzarExcepcion(){
-        RegistroAsistencia registroAsistencia1 = new RegistroAsistencia(null, "Llegada", "Móvil en domicilio");
+        new RegistroAsistencia(null, "Llegada", "Móvil en domicilio");
     }
 
 
     @Test(expected = DatoObligatorioFaltanteException.class)
     public void testRegistroSinDescripcionLanzaExcepcion() {
-        RegistroAsistencia registroAsistencia2 = new RegistroAsistencia(LocalDateTime.now(), "Llegada", "");
+        new RegistroAsistencia(LocalDateTime.now(), "Llegada", "");
     }
 }

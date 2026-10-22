@@ -1,5 +1,7 @@
 package emergenciamedica.recursos;
 
+import java.util.Objects;
+
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.exceptions.RecursosFaltantesException;
 
@@ -13,8 +15,12 @@ public class Vehiculo implements RecursoAsignable{
 
     public Vehiculo(String patente , String marca , String modelo ,int anio , EstadoVehiculo estado ){
         if(patente == null || patente.isBlank()){
-            throw new DatoObligatorioFaltanteException("La patente del vehículo es obligatoria");
+            throw new DatoObligatorioFaltanteException("La patente del vehiculo es obligatoria");
         }
+        if(estado == null){
+            throw new DatoObligatorioFaltanteException("El estado del vehiculo es obligatorio");
+        }
+
         this.patente = patente;
         this.marca = marca;
         this.modelo = modelo;
@@ -33,25 +39,30 @@ public class Vehiculo implements RecursoAsignable{
         if(!estaDisponible()){
             throw new RecursosFaltantesException("El vehiculo no esta disponible (en viaje o en taller) ");
         }
-        this.estado = EstadoVehiculo.EN_VIAJE;
+        this.estado = EstadoVehiculo.EN_VIAJE;       
     }
 
     @Override 
     public void liberar(){
         this.estado = EstadoVehiculo.DISPONIBLE;
     }
-  
+
     // METODO EQUALS
     @Override 
     public boolean equals(Object obj){ 
-        if( this == obj){ // con esto se compara si entan en la misma direccion de memoria
+        if(this == obj){ // con esto se compara si entan en la misma direccion de memoria
             return true;
         }
-        if (obj == null || this.getClass() != obj.getClass()){ //verificamos que el objeto no sea nulo o que no estemos comparando con otra clase
+        if(obj == null || this.getClass() != obj.getClass()){ //verificamos que el objeto no sea nulo o que no estemos comparando con otra clase
             return false;
         }
         Vehiculo vehiculo  = (Vehiculo) obj; //Casteo
         return this.getPatente().equals(vehiculo.getPatente());
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(patente);
     }
 
     /*GETTERS*/
@@ -88,8 +99,8 @@ public class Vehiculo implements RecursoAsignable{
         this.modelo = modelo; 
     }
 
-    public void setaño(int año){ 
-        this.anio = año; 
+    public void setAnio(int anio){ 
+        this.anio = anio; 
     }
 
     public void setEstado(EstadoVehiculo estado){ 

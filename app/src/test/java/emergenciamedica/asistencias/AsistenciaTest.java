@@ -29,7 +29,6 @@ public class AsistenciaTest {
 
         asistencia.asignarRecursos(medico1, ambulancia, enfermero1, chofer1);
 
-        
         assertFalse(ambulancia.estaDisponible());
         assertFalse(chofer1.estaDisponible());
         assertFalse(medico1.estaDisponible());

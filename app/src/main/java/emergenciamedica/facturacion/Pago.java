@@ -24,8 +24,8 @@ public class Pago{
         this.monto = monto;
         this.factura = factura;
 
-    // Al registrar el pago por el total, la factura pasa a estar cancelada
-        this.factura.mercarComoPagada();
+        // Al registrar el pago por el total, la factura pasa a estar cancelada
+        this.factura.marcarComoPagada();
 
     }
     

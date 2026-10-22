@@ -1,7 +1,6 @@
 package emergenciamedica.afiliados;
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
-
 public abstract class Persona{
 
     private String apellido;
@@ -9,23 +8,18 @@ public abstract class Persona{
     private String dni;
 
     public Persona(String apellido , String nombre , String dni){
-
-        if(dni.length() != 8 || dni == null){
-            throw new DatoObligatorioFaltanteException("La longitud del DNI es inválida. Se esperaban exactamente 8 caracteres.");
+        if(dni == null || dni.length() != 8 ){
+            throw new DatoObligatorioFaltanteException("La longitud del DNI es invalida. Se esperaban exactamente 8 caracteres");
         }
-
-        if(apellido == null || apellido.isBlank()){
-            throw new DatoObligatorioFaltanteException("El argumento 'apellido' es obligatorio y no puede estar vacío");
+        if(apellido == null || apellido.isBlank()){           
+            throw new DatoObligatorioFaltanteException("El argumento 'apellido' es obligatorio y no puede estar vacio");        
         }
-
-        if( nombre == null || nombre.isBlank()){
-            throw new DatoObligatorioFaltanteException ("El argumento 'nombre' es obligatorio y no puede estar vacío");
+        if( nombre == null || nombre.isBlank()){    
+            throw new DatoObligatorioFaltanteException ("El argumento 'nombre' es obligatorio y no puede estar vacio");        
         }
-
         this.apellido = apellido;
         this.nombre = nombre;
         this.dni = dni;
-
     }
 
     @Override 
@@ -33,10 +27,9 @@ public abstract class Persona{
         if(this == obj){
             return true;
         }
-        if(obj.getClass() == null || this.getClass() != obj.getClass()){
+        if(obj == null || this.getClass() != obj.getClass()){
             return false;
         }
-
         Persona personaEquals = (Persona) obj;
         return this.getDni().equals(personaEquals.getDni());
     }

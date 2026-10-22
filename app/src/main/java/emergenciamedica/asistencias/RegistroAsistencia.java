@@ -1,6 +1,7 @@
 package emergenciamedica.asistencias;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 
@@ -9,7 +10,6 @@ public class RegistroAsistencia{
     private LocalDateTime fechaHora;
     private String accion;
     private String descripcion;
-
 
     public RegistroAsistencia(LocalDateTime fechaHora, String accion, String descripcion){
 
@@ -38,15 +38,17 @@ public class RegistroAsistencia{
         return this.getFechaHora().equals(registroEquals.getFechaHora());
     }
 
-    
-
+    @Override
+    public int hashCode(){
+        return Objects.hash(fechaHora);
+    }
 
     public LocalDateTime getFechaHora(){ 
         return fechaHora; 
     }
 
     public String getAccion(){ 
-      return accion;
+        return accion;
     }
 
     public String getDescripcion(){   
@@ -58,7 +60,7 @@ public class RegistroAsistencia{
     }
 
     public void setAccion(String accion){  
-       this.accion = accion;
+        this.accion = accion;
     }
 
     public void setDescripcion(String descripcion){ 
