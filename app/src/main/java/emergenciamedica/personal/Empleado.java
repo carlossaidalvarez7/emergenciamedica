@@ -11,8 +11,9 @@ public abstract class Empleado extends Persona implements RecursoAsignable{
 
     public Empleado(String apellido , String nombre , String dni , String legajo, EstadoEmpleado estado){  
         super(apellido , nombre , dni);
+
         if(legajo == null || legajo.isBlank()){
-            throw new DatoObligatorioFaltanteException("El número de legajo es obligatorio para registrar un empleado");        
+            throw new DatoObligatorioFaltanteException("El número de legajo es obligatorio para registrar un empleado");
         }
         if(estado == null){
             throw new DatoObligatorioFaltanteException("El empleado debe tener un estado inicial asignado");        

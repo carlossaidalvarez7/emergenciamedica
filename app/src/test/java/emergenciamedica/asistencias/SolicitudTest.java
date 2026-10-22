@@ -55,8 +55,7 @@ public class SolicitudTest{
     }
 
     @Test 
-    public void testPacienteNoEsFamiliarDelAfiliadoRechazarSolicitud(){
-
+    public void personaNoRegistradaNoPuedeSolicitarAsistencia (){
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         IntegranteFamiliar personaAjena = new IntegranteFamiliar("Perez", "Carlos", "99887766", "Vecino");
         
