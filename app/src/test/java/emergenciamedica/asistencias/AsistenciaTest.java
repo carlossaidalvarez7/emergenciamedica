@@ -19,7 +19,7 @@ import emergenciamedica.recursos.Vehiculo;
 public class AsistenciaTest {
 
     @Test 
-    public void testAsignarRecursosExitosos(){
+    public void asignarRecursosDisponiblesPermiteConformarAsistencia(){
         Vehiculo ambulancia = new Vehiculo("AD1245", "toyota", "Hilux", 2026, EstadoVehiculo.DISPONIBLE);
         Chofer chofer1 = new Chofer("Sosa", "Ruben","12345678", "12", EstadoEmpleado.DISPONIBLE, "N1");
         Medico medico1 = new Medico("Lopez", "Eduardo", "12345678", "12", EstadoEmpleado.DISPONIBLE, "0130", "Pedriatra");
@@ -34,22 +34,18 @@ public class AsistenciaTest {
         assertFalse(chofer1.estaDisponible());
         assertFalse(medico1.estaDisponible());
         assertFalse(enfermero1.estaDisponible());
-
-
     }
-
 
     @Test (expected = RecursosFaltantesException.class)
     public void testNoSePuedeUtilizarUnVehiculoEnEstadoTaller(){
         Vehiculo ambulancia = new Vehiculo("AD1245", "toyota", "Hilux", 2026, EstadoVehiculo.EN_TALLER);
 
         ambulancia.ocupar();
-        
     }
-
+     
 
     @Test 
-    public void testFinalizarAsistenciaLiberaLosRecursos() {
+    public void finalizarAsistenciaLiberaLosRecursosAsignados() {
         Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
         Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
         Medico medico = new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DISPONIBLE, "MED-01", "Pediatría");
@@ -68,7 +64,7 @@ public class AsistenciaTest {
 
 
     @Test (expected = RecursosFaltantesException.class )
-    public void testAsignarRecursosYaOcupadosLanzarExcepcion(){
+    public void recursoOcupadoNoPuedeAsignarseAOtraAsistencia(){
         Asistencia asistencia1 = new Asistencia(LocalDateTime.now(), "caida de moto");
         Asistencia asistencia2 = new Asistencia(LocalDateTime.now(), "caida de ciclista");
 
@@ -83,14 +79,14 @@ public class AsistenciaTest {
     }
 
     @Test (expected = DatoObligatorioFaltanteException.class)
-    public void testFinalizarAsistenciaSinDiagnosticoLanzarExcepcion(){
+    public void noPermiteFinalizarAsistenciaSinResultadoCompleto(){
         Asistencia asistencia3 = new Asistencia(LocalDateTime.now(), "caida de moto");
     
         asistencia3.finalizarAsistencia(LocalDateTime.now().plusHours(3), "traslado", null);
     }
 
     @Test(expected = RecursosFaltantesException.class)
-    public void testNoSePuedeAsignarRecursosSinMedico() {
+    public void noPermiteConformarAsistenciaSinRecursosObligatorios () {
         Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
         Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
         Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
@@ -126,4 +122,31 @@ public class AsistenciaTest {
     }
 
 
+    @Test 
+    public void crearAsistenciaRegistraInformacionObligatoria(){
+        LocalDateTime ahora = LocalDateTime.now();
+        Asistencia asistencia = new Asistencia(ahora, "Control de rutina");
+        
+        assertEquals(ahora, asistencia.getFechaHoraInicio());
+        assertNotNull(asistencia.getRegistros());
+        assertFalse(asistencia.getRegistros().isEmpty());
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void noPermiteTransicionesDeEstadoInvalidas() {
+        Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
+        Medico medico = new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DISPONIBLE, "MED-01", "Pediatría");
+        Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
+        
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio por caída");
+        asistencia.asignarRecursos(medico, vehiculo, enfermero, chofer);
+        
+        
+        asistencia.finalizarAsistencia(LocalDateTime.now().plusHours(1), "Traslado", "Fractura de muñeca");
+        
+        // transicin invalida: no se puede volver a finalizar una asistencia ya cerrada
+        asistencia.finalizarAsistencia(LocalDateTime.now().plusHours(2), "Traslado", "Reactivación inválida");
+    }
+    
 }

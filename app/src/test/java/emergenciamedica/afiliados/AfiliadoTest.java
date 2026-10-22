@@ -2,16 +2,20 @@ package emergenciamedica.afiliados;
 
 import org.junit.Test;
 
+import emergenciamedica.asistencias.Solicitud;
+import emergenciamedica.facturacion.EstadoFactura;
 import emergenciamedica.facturacion.Factura;
+import emergenciamedica.facturacion.Pago;
 
 import static org.junit.Assert.*;
 
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 
 public class AfiliadoTest {
     
     @Test 
-    public void testCalcularImporteAbonoConFamiliares(){
+    public void calcularAbonoIncluyeTitularEIntegrantes(){
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         IntegranteFamiliar integrante1 = new IntegranteFamiliar("Morales", "Oscar", "15568789", "Padre");
         IntegranteFamiliar hijo1 = new IntegranteFamiliar("Gomez", "Lucas", "45678901", "Hijo");
@@ -24,6 +28,30 @@ public class AfiliadoTest {
         assertEquals(16000, totalCalculado, 0.01);
     }
 
+    @Test 
+    public void registrarPagoActualizaSituacionDelAfiliado(){
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
+        Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
+        Factura factura3 = new Factura(YearMonth.of(2026, 5), 15000.0);
+
+        titular.agregarFactura(factura1);
+        titular.agregarFactura(factura2);
+        titular.agregarFactura(factura3);
+
+        assertFalse(titular.puedeSolicitarAsistencia());
+
+        //registramos el pago de una factura
+        Pago pago = new Pago(LocalDateTime.now(), 15000.0, factura1);
+        assertEquals(EstadoFactura.PAGADA, factura1.getEstado());
+
+        assertTrue(titular.puedeSolicitarAsistencia());
+
+        //verificamos que la solicitud sea aceptada
+        Solicitud solicitud = new Solicitud(LocalDateTime.now(), "urgencia", "Calle 1", titular, titular);
+        assertTrue(solicitud.esValidaParaAtencion());
+    }
+
 
     @Test 
     public void testPuedeSolicictarAsistenciaSinDeudaHabilitado(){
@@ -34,7 +62,7 @@ public class AfiliadoTest {
     }
 
     @Test 
-    public void testPuedeSolicitarAsistenciaConDosFacturasImpagasHabilitado(){
+    public void afiliadoConDosMesesDeMoraPuedeSolicitarAsistencia(){
         AfiliadoTitular afiliado3 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
         Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
@@ -49,7 +77,7 @@ public class AfiliadoTest {
 
 
     @Test 
-    public void testVerificarSiPuedeSolicitarAsistenciaConMasDeDosFacturasImpagas(){
+    public void afiliadoConTresMesesDeMoraNoPuedeSolicitarAsistencia(){
         AfiliadoTitular afiliado4 = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         Factura factura1 = new Factura(YearMonth.of(2026, 3), 15000.0);
         Factura factura2 = new Factura(YearMonth.of(2026, 4), 15000.0);
@@ -65,7 +93,7 @@ public class AfiliadoTest {
 
 
     @Test 
-    public void testPerteneceAlGrupoFamiliarRegistradoYNoRegistrado(){
+    public void integranteHabilitadoDelGrupoFamiliarPuedeSolicitarAsistencia(){
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         IntegranteFamiliar primo = new IntegranteFamiliar("Morales", "Oscar", "15568789", "Primo");
         IntegranteFamiliar desconocido = new IntegranteFamiliar("Gomez", "Lucas", "45678901", "Hijo");
