@@ -49,7 +49,6 @@ public class Asistencia{
         unMedico.ocupar();
         unVehiculo.ocupar();
         unChofer.ocupar();
-        unEnfermero.ocupar();
 
         this.medico = unMedico;
         this.vehiculo = unVehiculo;
