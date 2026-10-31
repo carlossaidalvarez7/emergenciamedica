@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import org.junit.Test;
 
+import emergenciamedica.afiliados.AfiliadoTitular;
 import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.exceptions.FechasInvalidasException;
 import emergenciamedica.exceptions.RecursosFaltantesException;
@@ -84,8 +85,10 @@ public class AsistenciaTest {
         asistencia3.finalizarAsistencia(LocalDateTime.now().plusHours(3), "traslado", null);
     }
 
+    //Los test de aca abajo cubren lo que seria testNoPermiteConformarAsistenciaSinRecursosObligatorios
+
     @Test(expected = RecursosFaltantesException.class)
-    public void noPermiteConformarAsistenciaSinRecursosObligatorios () {
+    public void noPermiteConformarAsistenciaSinMedico () {
         Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
         Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
         Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
@@ -94,6 +97,41 @@ public class AsistenciaTest {
         // va a fallar porque medico es null
         asistencia.asignarRecursos(null, vehiculo, enfermero, chofer);
     }
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteConformarAsistenciaSinVehiculo() {
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Sosa", "R", "12345678", "L-12", EstadoEmpleado.DISPONIBLE, "N1");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.DISPONIBLE, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, null, e, c); // Vehículo null
+    }
+
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteConformarAsistenciaSinEnfermero() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Sosa", "R", "12345678", "L-12", EstadoEmpleado.DISPONIBLE, "N1");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, null, c); // Enfermero null
+    }
+    
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteConformarAsistenciaSinChofer() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.DISPONIBLE, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, e, null); // Chofer null
+    }
+
+    ///////
+
 
     @Test(expected = FechasInvalidasException.class)
     public void testNoSePuedeFinalizarConFechaAnteriorAlInicio() {
@@ -124,11 +162,18 @@ public class AsistenciaTest {
     @Test 
     public void crearAsistenciaRegistraInformacionObligatoria(){
         LocalDateTime ahora = LocalDateTime.now();
-        Asistencia asistencia = new Asistencia(ahora, "Control de rutina");
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        Solicitud solicitud = new Solicitud(ahora, "Control de rutina", "Calle 1", titular, titular);
         
+        Asistencia asistencia = new Asistencia(ahora, "Control de rutina");
+        asistencia.setSolicitud(solicitud);
+
         assertEquals(ahora, asistencia.getFechaHoraInicio());
-        assertNotNull(asistencia.getRegistros());
         assertFalse(asistencia.getRegistros().isEmpty());
+        assertNotNull(asistencia.getSolicitud());
+        assertEquals(titular, asistencia.getSolicitud().getAfiliado());
+        assertEquals(titular, asistencia.getSolicitud().getPaciente());
+
     }
 
     @Test(expected = IllegalStateException.class)
@@ -146,6 +191,30 @@ public class AsistenciaTest {
         
         // transicin invalida: no se puede volver a finalizar una asistencia ya cerrada
         asistencia.finalizarAsistencia(LocalDateTime.now().plusHours(2), "Traslado", "Reactivación inválida");
+    }
+
+    
+    @Test(expected = DatoObligatorioFaltanteException.class)
+    public void noPermiteFinalizarAsistenciaSinTipoAtencion() {
+        Asistencia asistencia3 = new Asistencia(LocalDateTime.now(), "caida de moto");
+        asistencia3.finalizarAsistencia(LocalDateTime.now().plusHours(3), null, "Fractura leve");
+    }
+
+   
+    @Test
+    public void finalizarAsistenciaRegistraResultadoYActualizaEstado() {
+        Vehiculo vehiculo = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Chofer chofer = new Chofer("Sosa", "Ruben", "12345678", "LEG-12", EstadoEmpleado.DISPONIBLE, "N1");
+        Medico medico = new Medico("Lopez", "Eduardo", "12345678", "LEG-13", EstadoEmpleado.DISPONIBLE, "MED-01", "Pediatría");
+        Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
+        
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "caida de ciclista");
+        asistencia.asignarRecursos(medico, vehiculo, enfermero, chofer);
+        
+        asistencia.finalizarAsistencia(LocalDateTime.now().plusHours(2), "Atencion en domicilio", "Heridas leves");
+        
+        assertEquals("Atencion en domicilio", asistencia.getTipoAtencion());
+        assertEquals("Heridas leves", asistencia.getDiagnostico());
     }
     
 }
