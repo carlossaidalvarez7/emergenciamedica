@@ -42,11 +42,9 @@ public class Asistencia{
     }
 
     public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero unEnfermero, Chofer unChofer){
-
         if(unMedico == null || unVehiculo == null || unChofer  == null){
-            throw new RecursosFaltantesException("se requiere obligatoriamente: movil, chofer, medico y enfermero");
+            throw new RecursosFaltantesException("se requiere obligatoriamente: movil, chofer y medico ");
         }
-
         unMedico.ocupar();
         unVehiculo.ocupar();
         unChofer.ocupar();
@@ -55,7 +53,12 @@ public class Asistencia{
         this.medico = unMedico;
         this.vehiculo = unVehiculo;
         this.chofer = unChofer;
-        this.enfermeros.add(unEnfermero);
+        
+        // solo si el enfermero no es nulo lo ocupamos y lo sumamos a la lista
+        if (unEnfermero != null) {
+            unEnfermero.ocupar();
+            this.enfermeros.add(unEnfermero);
+        }
         
     }
 

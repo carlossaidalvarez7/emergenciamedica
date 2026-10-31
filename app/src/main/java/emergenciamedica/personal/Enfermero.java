@@ -10,7 +10,7 @@ public class Enfermero extends Empleado{
 		String matricula){
 		super(apellido, nombre, dni, legajo, estado);
 		if(matricula == null || matricula.isBlank()){
-			throw new DatoObligatorioFaltanteException("Error legal: El medico debe tener un número de matricula valido y obligatorio");
+			throw new DatoObligatorioFaltanteException("Error: El enfermero debe tener un número de matricula valido y obligatorio");
 		}
 		this.matricula = matricula;
 	}

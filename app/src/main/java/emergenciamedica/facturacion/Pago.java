@@ -2,6 +2,7 @@ package emergenciamedica.facturacion;
 
 import java.time.LocalDateTime;
 
+import emergenciamedica.exceptions.DatoObligatorioFaltanteException;
 import emergenciamedica.exceptions.ImporteInvalidoException;
 
 public class Pago{
@@ -13,7 +14,7 @@ public class Pago{
     public Pago(LocalDateTime fechaPago , Double monto, Factura factura){
 
     if (monto == null || factura == null || fechaPago == null) {
-        throw new IllegalArgumentException("Error: Fecha, monto y factura son obligatorios para el pago.");
+        throw new DatoObligatorioFaltanteException("Error: Fecha, monto y factura son obligatorios para el pago.");
     }
 
     if (monto < 0){
