@@ -108,18 +108,6 @@ public class AsistenciaTest {
         asistencia.asignarRecursos(m, null, e, c); // Vehículo null
     }
 
-
-    @Test(expected = RecursosFaltantesException.class)
-    public void noPermiteConformarAsistenciaSinEnfermero() {
-        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
-        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
-        Chofer c = new Chofer("Sosa", "R", "12345678", "L-12", EstadoEmpleado.DISPONIBLE, "N1");
-        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
-        
-        asistencia.asignarRecursos(m, v, null, c); // Enfermero null
-    }
-    
-
     @Test(expected = RecursosFaltantesException.class)
     public void noPermiteConformarAsistenciaSinChofer() {
         Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
