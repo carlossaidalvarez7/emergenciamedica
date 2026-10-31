@@ -97,18 +97,15 @@ public class AfiliadoTest {
     }
 
 
-    @Test 
+    @Test  //A3
     public void integranteHabilitadoDelGrupoFamiliarPuedeSolicitarAsistencia(){
         AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
         IntegranteFamiliar primo = new IntegranteFamiliar("Morales", "Oscar", "15568789", "Primo");
-        IntegranteFamiliar desconocido = new IntegranteFamiliar("Gomez", "Lucas", "45678901", "Hijo");
-
         titular.agregarFamiliar(primo);
 
-        assertTrue(titular.perteneceAlGrupo(primo));
-
-        assertFalse(titular.perteneceAlGrupo(desconocido));
-
+        Solicitud solicitud = new Solicitud(LocalDateTime.now(), "Fiebre alta", "Av Belgrano 50", titular, primo);
+        
+        assertTrue(solicitud.esValidaParaAtencion());
     }
 
     @Test

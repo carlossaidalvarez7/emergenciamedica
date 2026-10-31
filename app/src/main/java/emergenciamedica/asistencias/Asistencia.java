@@ -19,6 +19,7 @@ public class Asistencia{
     private LocalDateTime fechaHoraFin;
     private String tipoAtencion;
     private String diagnostico;
+    private Solicitud solicitud;
     
     private Vehiculo vehiculo; // atribuyp para ña relacion de asociacion con vehiculo
     private Chofer chofer; // atribuot para la relacion de asociacion con chofer
@@ -43,7 +44,7 @@ public class Asistencia{
 
     public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero unEnfermero, Chofer unChofer){
 
-        if(unMedico == null || unVehiculo == null || unChofer  == null){
+        if(unMedico == null || unVehiculo == null || unChofer  == null || unEnfermero == null ){
             throw new RecursosFaltantesException("se requiere obligatoriamente: movil, chofer, medico y enfermero");
         }
 
@@ -124,7 +125,15 @@ public class Asistencia{
         return this.enfermeros; 
     }
 
+    public Solicitud getSolicitud(){
+        return this.solicitud;
+    }
+
     /*SETTERS*/
+    public void setSolicitud(Solicitud solicitud){
+        this.solicitud = solicitud;
+    }
+
     public void setFechaHoraInicio(LocalDateTime fechaHoraInicio){
         this.fechaHoraInicio = fechaHoraInicio; 
     }
