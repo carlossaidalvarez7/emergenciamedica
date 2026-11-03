@@ -118,6 +118,17 @@ public class AsistenciaTest {
         asistencia.asignarRecursos(m, v, e, null); // Chofer null
     }
 
+    //faltante del B2
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteConformarAsistenciaSinEnfermero() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Perez", "C", "12345678", "L-15", EstadoEmpleado.DISPONIBLE, "C-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, null, c); // Enfermero null
+    }
+
     ///////
 
 
@@ -197,12 +208,65 @@ public class AsistenciaTest {
         Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
         
         Asistencia asistencia = new Asistencia(LocalDateTime.now(), "caida de ciclista");
+        
+        // Asociamos una solicitud para probar el estado final (C3)
+        AfiliadoTitular titular = new AfiliadoTitular("Gomez", "Juan", "12345678", "A-001", 10000.0, 3000.0);
+        Solicitud solicitud = new Solicitud(LocalDateTime.now(), "caida", "Calle 1", titular, titular);
+        asistencia.setSolicitud(solicitud);
+
         asistencia.asignarRecursos(medico, vehiculo, enfermero, chofer);
         
         asistencia.finalizarAsistencia(LocalDateTime.now().plusHours(2), "Atencion en domicilio", "Heridas leves");
         
         assertEquals("Atencion en domicilio", asistencia.getTipoAtencion());
         assertEquals("Heridas leves", asistencia.getDiagnostico());
+        //verifica el estado final para el C3
+        assertEquals(EstadoSolicitud.RESUELTA, asistencia.getSolicitud().getEstado());
     }
-    
+
+    //faltantes del B3
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteAsignarVehiculoOcupadoIndependientemente() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.EN_VIAJE); // Usando tu enum real
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Perez", "C", "12345678", "L-15", EstadoEmpleado.DISPONIBLE, "C-01");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.DISPONIBLE, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, e, c);
+    }
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteAsignarMedicoOcupadoIndependientemente() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.EN_ASISTENCIA, "M-01", "Pediatría");
+        Chofer c = new Chofer("Perez", "C", "12345678", "L-15", EstadoEmpleado.DISPONIBLE, "C-01");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.DISPONIBLE, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, e, c);
+    }
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteAsignarChoferOcupadoIndependientemente() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Perez", "C", "12345678", "L-15", EstadoEmpleado.EN_ASISTENCIA, "C-01");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.DISPONIBLE, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, e, c);
+    }
+
+    @Test(expected = RecursosFaltantesException.class)
+    public void noPermiteAsignarEnfermeroOcupadoIndependientemente() {
+        Vehiculo v = new Vehiculo("AD1465", "Ford", "Raptor", 2026, EstadoVehiculo.DISPONIBLE);
+        Medico m = new Medico("Lopez", "E", "11223344", "L-13", EstadoEmpleado.DISPONIBLE, "M-01", "Pediatría");
+        Chofer c = new Chofer("Perez", "C", "12345678", "L-15", EstadoEmpleado.DISPONIBLE, "C-01");
+        Enfermero e = new Enfermero("Gomez", "A", "87654321", "L-14", EstadoEmpleado.EN_ASISTENCIA, "E-01");
+        Asistencia asistencia = new Asistencia(LocalDateTime.now(), "Auxilio");
+        
+        asistencia.asignarRecursos(m, v, e, c);
+    }
+
 }

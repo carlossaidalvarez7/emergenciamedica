@@ -14,13 +14,13 @@ import emergenciamedica.facturacion.Pago;
 
 public class PagoMemoryTest{
 
-    private PagoMemory repositorio;
+    private PagoRepositoryEnMemoria repositorio;
     private Factura factura;
 
     @Before
     public void setUp(){
 
-        repositorio = new PagoMemory();
+        repositorio = new PagoRepositoryEnMemoria();
         factura = new Factura(YearMonth.of(2026 , 4) , 15000.0);
 
     }

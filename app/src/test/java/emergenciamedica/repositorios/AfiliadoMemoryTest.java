@@ -16,14 +16,14 @@ import emergenciamedica.facturacion.Factura;
 
 public class AfiliadoMemoryTest{
 
-    private AfiliadoMemory repositorio;
+    private AfiliadoRepositoryEnMemoria repositorio;
     private AfiliadoTitular afiliado1;
     private AfiliadoTitular afiliado2;
 
     @Before
     public void setUp(){
 
-        repositorio = new AfiliadoMemory();
+        repositorio = new AfiliadoRepositoryEnMemoria();
         afiliado1 = new AfiliadoTitular("Gomez" , "Juan" , "12345678" , "AF-001" , 10000.0 , 2000.0);
         afiliado2 = new AfiliadoTitular("Perez" , "Maria" , "87654321" , "AF-002" , 12000.0 , 2500.0);
     

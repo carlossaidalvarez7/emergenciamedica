@@ -6,7 +6,7 @@ import java.util.Optional;
 
 import emergenciamedica.afiliados.AfiliadoTitular;
 
-public class AfiliadoMemory implements AfiliadoRepository{
+public class AfiliadoRepositoryEnMemoria implements AfiliadoRepository{
 
     private final ArrayList<AfiliadoTitular> afiliados = new ArrayList<>();
 
