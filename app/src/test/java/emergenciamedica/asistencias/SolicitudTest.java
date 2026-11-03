@@ -90,4 +90,14 @@ public class SolicitudTest{
 
     }
 
+    //test faltante B3
+    @Test
+    public void testSolicitudIniciaEnEstadoPendiente() {
+        AfiliadoTitular titular = new AfiliadoTitular("Alvarez", "Carlos", "12345678", "AF-01", 10000.0, 3000.0);
+        Solicitud solicitud = new Solicitud(LocalDateTime.now(), "Urgencia", "Calle 1", titular, titular);
+
+        // Verifica el estado inicial exigido por el punto C1
+        assertEquals(EstadoSolicitud.PENDIENTE, solicitud.getEstado());
+    }
+
 }

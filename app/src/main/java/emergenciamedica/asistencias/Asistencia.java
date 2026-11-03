@@ -43,9 +43,23 @@ public class Asistencia{
     }
 
     public void asignarRecursos(Medico unMedico , Vehiculo unVehiculo, Enfermero unEnfermero, Chofer unChofer){
-        if(unMedico == null || unVehiculo == null || unChofer  == null){
+        if(unMedico == null || unVehiculo == null || unChofer  == null || unEnfermero == null){
             throw new RecursosFaltantesException("se requiere obligatoriamente: movil, chofer y medico ");
         }
+
+        if (!unVehiculo.estaDisponible()) {
+             throw new RecursosFaltantesException("El vehículo ya se encuentra ocupado");
+        }
+        if (!unMedico.estaDisponible()) {
+            throw new RecursosFaltantesException("El médico ya se encuentra ocupado");
+        }
+        if (!unChofer.estaDisponible()) {
+            throw new RecursosFaltantesException("El chofer ya se encuentra ocupado");
+        }
+        if (unEnfermero != null && !unEnfermero.estaDisponible()) {
+            throw new RecursosFaltantesException("El enfermero ya se encuentra ocupado");
+        }
+
         unMedico.ocupar();
         unVehiculo.ocupar();
         unChofer.ocupar();
@@ -75,6 +89,11 @@ public class Asistencia{
         this.fechaHoraFin = fechaFin;
         this.tipoAtencion = tipoAtencion;
         this.diagnostico = diagnostico;
+
+        // Actualizamos el estado de la solicitud asociada si existe
+        if (this.solicitud != null) {
+            this.solicitud.setEstado(EstadoSolicitud.RESUELTA);
+        }
 
         this.medico.liberar();
         this.chofer.liberar();
