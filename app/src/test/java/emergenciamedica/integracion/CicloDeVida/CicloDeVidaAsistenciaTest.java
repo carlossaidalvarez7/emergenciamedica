@@ -8,6 +8,7 @@ import org.junit.Test;
 
 import emergenciamedica.asistencias.Asistencia;
 import emergenciamedica.personal.Chofer;
+import emergenciamedica.personal.Enfermero;
 import emergenciamedica.personal.EstadoEmpleado;
 import emergenciamedica.personal.Medico;
 import emergenciamedica.recursos.EstadoVehiculo;
@@ -24,44 +25,45 @@ public class CicloDeVidaAsistenciaTest {
    @Test 
    public void testFlujoCompletoDeAsignacionYFinalizacion(){
 
-    // instancioamos los repositorios 
+    // Instanciamos los repositorios 
     VehiculoRepository vehiculoRepo = new VehiculoRepositoryEnMemoria();
     PersonalRepository personalRepo = new PersonalRepositoryEnMemoria();
     AsistenciaRepository asistenciaRepo = new AsistenciaRepositoryEnMemoria();
 
-    // Instancimos al personal y lo guardamos en los repos
+    // Instanciamos al personal y recursos
     Vehiculo ambulancia = new Vehiculo("AC123CD", "Ford", "Transit", 2023, EstadoVehiculo.DISPONIBLE);
     vehiculoRepo.guardarVehiculo(ambulancia);
 
     Medico medico  = new Medico("Silvera", "German", "12345678", "MED-001", EstadoEmpleado.DISPONIBLE, "01234", "Cardiología");
-    
-    Chofer chofer = new Chofer("Gómez", "Luis", "40111222", "CHO-001", EstadoEmpleado.DISPONIBLE,"D1-Profesional");
+    Chofer chofer = new Chofer("Gómez", "Luis", "40111222", "CHO-001", EstadoEmpleado.DISPONIBLE, "D1-Profesional");
+    Enfermero enfermero = new Enfermero("Gomez", "Ana", "87654321", "LEG-14", EstadoEmpleado.DISPONIBLE, "ENF-01");
 
     personalRepo.guardarPersonal(medico);
     personalRepo.guardarPersonal(chofer);
+    personalRepo.guardarPersonal(enfermero);
 
-    //creamos una asistencia 
-    Asistencia asistenciaPrueba = new Asistencia(LocalDateTime.now(), "Paciente reporta fuerte dolor de pecho y dificultad para respirar");
+    // Creamos una asistencia 
+    Asistencia asistenciaPrueba = new Asistencia(LocalDateTime.now(), "Paciente reporta fuerte dolor de pecho y dificultad para respirار");
     asistenciaRepo.registrarAsistencia(asistenciaPrueba);
 
-    asistenciaPrueba.asignarRecursos(medico, ambulancia, null, chofer);
+    // Asignamos recursos incluyendo al enfermero (obligatorio por B2)
+    asistenciaPrueba.asignarRecursos(medico, ambulancia, enfermero, chofer);
 
-    //comprobamos que el estados del personal y del vehiculo cambien 
+    // Comprobamos que los estados del personal y del vehículo cambien 
     assertEquals(EstadoVehiculo.EN_VIAJE, ambulancia.getEstado());
     assertEquals(EstadoEmpleado.EN_ASISTENCIA, medico.getEstado());
     assertEquals(EstadoEmpleado.EN_ASISTENCIA, chofer.getEstado());
+    assertEquals(EstadoEmpleado.EN_ASISTENCIA, enfermero.getEstado());
 
 
-    //finalizamos  la asistencia 
+    // Finalizamos la asistencia 
     asistenciaPrueba.finalizarAsistencia(LocalDateTime.now().plusHours(1), "Atención en domicilio", "Estabilizado, sin traslado");
 
-    //comprobamos que todos volvieron a estar disponibles
+    // Comprobamos que todos volvieron a estar disponibles
     assertEquals(EstadoVehiculo.DISPONIBLE, ambulancia.getEstado());
     assertEquals(EstadoEmpleado.DISPONIBLE, medico.getEstado());
     assertEquals(EstadoEmpleado.DISPONIBLE, chofer.getEstado());
-    
-
+    assertEquals(EstadoEmpleado.DISPONIBLE, enfermero.getEstado());
     }
-
 
 }
