@@ -5,7 +5,7 @@ import java.util.List;
 
 import emergenciamedica.facturacion.Pago;
 
-public class PagoMemory implements PagoRepository{
+public class PagoRepositoryEnMemoria implements PagoRepository{
 
     private final ArrayList<Pago> pagos = new ArrayList<>();
 

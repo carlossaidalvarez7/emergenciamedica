@@ -8,7 +8,7 @@ import java.util.Optional;
 import emergenciamedica.facturacion.EstadoFactura;
 import emergenciamedica.facturacion.Factura;
 
-public class FacturaMemory implements FacturaRepository{
+public class FacturaRepositoryEnMemoria implements FacturaRepository{
 
     private final ArrayList<Factura> facturas = new ArrayList<>();
 
